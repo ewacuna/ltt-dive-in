@@ -41,6 +41,14 @@
     margin-bottom: clamp(3rem, 7vw, 6rem);
 }
 
+/*
+ * In Figma, Page Drivers keeps white space below its cards when it closes
+ * the page before the footer: 60px on desktop, 15px on mobile.
+ */
+.page-main .entry-content > .page-drivers:last-child {
+    padding-bottom: 3.75rem;
+}
+
 @media (max-width: 1199.98px) {
     .page-main .entry-content > :not(.alignfull, .alignwide),
     .page-main .page-links,
@@ -54,5 +62,9 @@
     .page-main .page-links,
     .page-main .comments-area {
         width: calc(100% - 2.5rem);
+    }
+
+    .page-main .entry-content > .page-drivers:last-child {
+        padding-bottom: 0.9375rem;
     }
 }
