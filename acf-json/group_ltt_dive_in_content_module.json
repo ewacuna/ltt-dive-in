@@ -710,7 +710,7 @@
           "name": "quote",
           "type": "textarea",
           "required": 1,
-          "maxlength": 400,
+          "maxlength": 600,
           "rows": 4,
           "new_lines": "",
           "parent_repeater": "field_ltt_dive_in_content_module_testimonials"
@@ -754,5 +754,5 @@
   "instruction_placement": "label",
   "active": true,
   "show_in_rest": 0,
-  "modified": 1795183890
+  "modified": 1796092021
 }

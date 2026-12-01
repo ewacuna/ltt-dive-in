@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 $background_colors = __( 'White, Deep Navy, Peak Gold, Burgundy, Red, Forest Green, Green, Blue, or Crystal Clear Cyan. The text and button colors switch on their own so they stay readable on the color you pick.', 'ltt-dive-in' );
 
 return array(
-	'updated'         => '2026-11-23',
+	'updated'         => '2026-11-30',
 	'summary'        => __( 'The all-purpose block for text-led sections. One block, nine layouts: plain copy, copy next to a heading, bullet lists, icons with short blurbs, stats, a comparison table, testimonials, and two sign-up forms. If a section is mostly words, it probably belongs here.', 'ltt-dive-in' ),
 	'where'          => __( 'Pages and blog posts. You can use it as many times as you like on one page, with a different layout each time.', 'ltt-dive-in' ),
 	'steps'          => array(
@@ -323,7 +323,7 @@ return array(
 				array(
 					'label'       => __( 'Quote', 'ltt-dive-in' ),
 					'required'    => true,
-					'description' => __( 'The quote itself. Leave out the quotation marks, the theme adds them for you. Up to 400 characters.', 'ltt-dive-in' ),
+					'description' => __( 'The quote itself. Leave out the quotation marks, the theme adds them for you. Up to 600 characters.', 'ltt-dive-in' ),
 				),
 				array(
 					'label'       => __( 'Photo', 'ltt-dive-in' ),
