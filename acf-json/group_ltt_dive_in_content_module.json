@@ -105,6 +105,25 @@
       "conditional_logic": [[{"field":"field_ltt_dive_in_content_module_variant","operator":"==","value":"copy_block_list"}]]
     },
     {
+      "key": "field_ltt_dive_in_content_module_copy_list_intro",
+      "label": "Introduction",
+      "name": "ltt_dive_in_content_module_copy_list_intro",
+      "type": "textarea",
+      "instructions": "Optional. A short paragraph under the heading. Leave empty to hide it.",
+      "maxlength": 600,
+      "rows": 3,
+      "new_lines": "",
+      "conditional_logic": [
+        [
+          {
+            "field": "field_ltt_dive_in_content_module_variant",
+            "operator": "==",
+            "value": "copy_block_list"
+          }
+        ]
+      ]
+    },
+    {
       "key": "field_ltt_dive_in_content_module_copy_lists",
       "label": "Lists",
       "name": "ltt_dive_in_content_module_copy_lists",
@@ -754,5 +773,5 @@
   "instruction_placement": "label",
   "active": true,
   "show_in_rest": 0,
-  "modified": 1796092021
+  "modified": 1796092391
 }

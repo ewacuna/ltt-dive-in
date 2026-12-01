@@ -36,6 +36,7 @@ return array(
 	'copy_block_list'   => array(
 		$p . 'variant'           => 'copy_block_list',
 		$p . 'copy_list_heading' => __( 'What to pack for a day on the lake', 'ltt-dive-in' ),
+		$p . 'copy_list_intro'   => __( 'A little planning goes a long way. Bring these along so you can stay out on the water longer.', 'ltt-dive-in' ),
 		$p . 'copy_lists'        => array(
 			array(
 				'list_type' => 'icon',

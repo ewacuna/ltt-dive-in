@@ -70,13 +70,17 @@ return array(
 		),
 		'copy_block_list'   => array(
 			'name'        => __( 'Copy Block List', 'ltt-dive-in' ),
-			'description' => __( 'A heading followed by one or more lists that sit side by side. Each list can use icon bullets, round bullets, or numbers.', 'ltt-dive-in' ),
+			'description' => __( 'A heading, an optional introduction, and one or more lists that sit side by side. Each list can use icon bullets, round bullets, or numbers.', 'ltt-dive-in' ),
 			'best_for'    => __( 'Packing lists, quick highlights, or step-by-step instructions.', 'ltt-dive-in' ),
 			'fields'      => array(
 				array(
 					'label'       => __( 'Heading', 'ltt-dive-in' ),
 					'required'    => true,
 					'description' => __( 'The section title. Up to 120 characters.', 'ltt-dive-in' ),
+				),
+				array(
+					'label'       => __( 'Introduction', 'ltt-dive-in' ),
+					'description' => __( 'Optional. A short paragraph under the heading, up to 600 characters. Leave it empty to hide it.', 'ltt-dive-in' ),
 				),
 				array(
 					'label'       => __( 'Lists', 'ltt-dive-in' ),

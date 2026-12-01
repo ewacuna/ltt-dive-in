@@ -16,6 +16,11 @@ $surface      = isset( $args['surface'] ) && 'dark' === $args['surface'] ? 'dark
 $heading      = isset( $args['heading'] ) && is_string( $args['heading'] ) ? $args['heading'] : '';
 $tag          = isset( $args['tag'] ) && is_string( $args['tag'] ) ? $args['tag'] : '';
 $intro        = isset( $args['intro'] ) && is_string( $args['intro'] ) ? $args['intro'] : '';
+$cta          = isset( $args['cta'] ) && is_array( $args['cta'] ) ? $args['cta'] : array();
+$cta_url      = isset( $cta['url'] ) && is_string( $cta['url'] ) ? trim( $cta['url'] ) : '';
+$cta_title    = isset( $cta['title'] ) && is_string( $cta['title'] ) ? trim( $cta['title'] ) : '';
+$cta_new_tab  = '_blank' === ( $cta['target'] ?? '' );
+$cta_tag      = ! empty( $args['is_preview'] ) ? 'span' : 'a';
 $button_text  = isset( $args['button_text'] ) && is_string( $args['button_text'] ) ? trim( sanitize_text_field( $args['button_text'] ) ) : '';
 $button_text  = '' !== $button_text ? $button_text : __( 'Explore', 'ltt-dive-in' );
 $show_excerpt = ! empty( $args['show_excerpt'] );
@@ -138,6 +143,9 @@ if ( $is_monthly ) {
 			<h2 id="<?php echo esc_attr( $heading_id ); ?>" class="page-drivers__heading"><?php echo esc_html( $heading ); ?></h2>
 			<?php if ( $intro ) : ?>
 				<p class="page-drivers__intro"><?php echo esc_html( $intro ); ?></p>
+			<?php endif; ?>
+			<?php if ( $cta_url && $cta_title ) : ?>
+				<<?php echo esc_attr( $cta_tag ); ?> class="page-drivers__cta ltt-button <?php echo 'dark' === $surface ? 'ltt-button--dark-standard' : 'ltt-button--primary-outline'; ?>"<?php if ( 'a' === $cta_tag ) : ?> href="<?php echo esc_url( $cta_url ); ?>"<?php echo $cta_new_tab ? ' target="_blank" rel="noopener noreferrer"' : ''; ?><?php endif; ?>><?php echo esc_html( $cta_title ); ?></<?php echo esc_attr( $cta_tag ); ?>>
 			<?php endif; ?>
 		</header>
 

@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 return array(
-	'updated'         => '2026-11-23',
+	'updated'         => '2026-11-30',
 	'summary'         => __( 'A grid of photo cards that link to other pages on the site. You only pick the pages: each card fills itself in with the page\'s featured image, title, and short description. You can add filter buttons so visitors can narrow the cards down, for example by activity or by area.', 'ltt-dive-in' ),
 	'where'           => __( 'Pages and blog posts. It is the main building block of hub pages.', 'ltt-dive-in' ),
 	'steps'           => array(
@@ -43,6 +43,10 @@ return array(
 		array(
 			'label'       => __( 'Introduction', 'ltt-dive-in' ),
 			'description' => __( 'A short paragraph under the heading. Up to 240 characters.', 'ltt-dive-in' ),
+		),
+		array(
+			'label'       => __( 'Section button', 'ltt-dive-in' ),
+			'description' => __( 'Optional. One button under the introduction that links to a related page, for example "See All Lodging". It needs both a link and a label. Leave it empty to hide it. This is different from <strong>Button text</strong>, which is the label on each card.', 'ltt-dive-in' ),
 		),
 		array(
 			'label'       => __( 'Button text', 'ltt-dive-in' ),

@@ -35,6 +35,7 @@ foreach ( $layouts as $layout => $count ) {
 		$p . 'surface'        => 'six_plus_up' === $layout ? 'dark' : 'light',
 		$p . 'tag'            => __( 'Things to do', 'ltt-dive-in' ),
 		$p . 'intro'          => __( 'Ideas for every kind of trip, from easy beach days to big mountain adventures.', 'ltt-dive-in' ),
+		$p . 'cta'            => in_array( $layout, array( 'three_up', 'six_plus_up' ), true ) ? ltt_dive_in_block_guide_link( __( 'See All Things to Do', 'ltt-dive-in' ) ) : '',
 		$p . 'button_text'    => __( 'Explore', 'ltt-dive-in' ),
 		$p . 'show_excerpt'   => 1,
 		$p . 'enable_toggles' => 0,

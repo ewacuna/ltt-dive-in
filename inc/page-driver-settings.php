@@ -249,6 +249,14 @@ function ltt_dive_in_register_page_driver_settings() {
 					'maxlength'    => 240,
 				),
 				array(
+					'key'           => 'field_ltt_dive_in_page_driver_cta',
+					'label'         => __( 'Section button', 'ltt-dive-in' ),
+					'name'          => 'ltt_dive_in_page_driver_cta',
+					'type'          => 'link',
+					'instructions'  => __( 'Optional. A button under the introduction, for example “See All Lodging”. Leave empty to hide it.', 'ltt-dive-in' ),
+					'return_format' => 'array',
+				),
+				array(
 					'key'          => 'field_ltt_dive_in_page_driver_button_text',
 					'label'        => __( 'Button text', 'ltt-dive-in' ),
 					'name'         => 'ltt_dive_in_page_driver_button_text',

@@ -277,6 +277,7 @@ if ( $heading ) {
 			<?php if ( $heading ) : ?>
 				<h2 id="<?php echo esc_attr( $id . '-heading' ); ?>" class="content-module__heading content-module__copy-list-heading"><?php echo esc_html( $heading ); ?></h2>
 			<?php endif; ?>
+			<?php $render_copy( get_field( 'ltt_dive_in_content_module_copy_list_intro', false, false ), 'content-module__copy-list-intro' ); ?>
 			<?php
 			$lists = get_field( 'ltt_dive_in_content_module_copy_lists' );
 			$lists = is_array( $lists ) ? array_slice( $lists, 0, 6 ) : array();

@@ -242,6 +242,11 @@
 	line-height: 1;
 }
 
+/* Optional intro: same 1.5rem rhythm as the heading above the lists. */
+.content-module__copy-list-intro {
+	margin-block-end: 1.5rem;
+}
+
 .content-module__copy-lists {
 	display: grid;
 	gap: 1.5rem;
