@@ -80,6 +80,7 @@ foreach ( array(
 	'field_ltt_dive_in_meetings_hero_title',
 	'field_ltt_dive_in_meetings_hero_text',
 	'field_ltt_dive_in_meetings_hero_icon',
+	'field_ltt_dive_in_meetings_hero_video',
 ) as $ltt_dive_in_hidden_field_key ) {
 	add_filter( 'acf/prepare_field/key=' . $ltt_dive_in_hidden_field_key, 'ltt_dive_in_hide_current_conditions_hero_fields' );
 }

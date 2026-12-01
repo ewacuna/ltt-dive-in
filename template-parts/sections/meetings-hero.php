@@ -10,6 +10,8 @@
  * - links: Optional ACF link arrays; at most two glass buttons are shown.
  * - scroll_target: Optional fragment ID for the "Scroll for more" link.
  * - icon_id: Optional SVG attachment ID; falls back to the bundled artwork.
+ * - video_id: Optional MP4 attachment ID. Plays muted in a loop behind the content,
+ *   paused for reduced motion, with image_id as its poster; replaces the image.
  *
  * @package LTT_Dive_In
  */
@@ -27,6 +29,9 @@ $image_id      = absint( $args['image_id'] ?? 0 );
 $scroll_target = trim( (string) ( $args['scroll_target'] ?? '' ) );
 $icon_id       = absint( $args['icon_id'] ?? 0 );
 $icon_url      = $icon_id && 'image/svg+xml' === get_post_mime_type( $icon_id ) ? wp_get_attachment_url( $icon_id ) : '';
+$video_id      = absint( $args['video_id'] ?? 0 );
+$video_url     = $video_id && 'video/mp4' === get_post_mime_type( $video_id ) ? wp_get_attachment_url( $video_id ) : '';
+$poster_url    = $video_url && $image_id ? wp_get_attachment_image_url( $image_id, 'full' ) : '';
 $hero_id       = wp_unique_id( 'meetings-hero-' );
 $hero_class    = 'meetings-hero';
 
@@ -47,7 +52,32 @@ $hero_links    = array_slice(
 ?>
 <section id="<?php echo esc_attr( $hero_id ); ?>" class="<?php echo esc_attr( $hero_class ); ?>" aria-labelledby="<?php echo esc_attr( $hero_id ); ?>-title">
 	<div class="meetings-hero__media" aria-hidden="true">
-		<?php if ( $image_id ) : ?>
+		<?php if ( $video_url ) : ?>
+			<video
+				class="meetings-hero__video"
+				x-init="
+					const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+					const syncMotion = (event) => {
+						if (event.matches) {
+							$el.pause();
+						} else {
+							const playPromise = $el.play();
+							if (playPromise) playPromise.catch(() => {});
+						}
+					};
+					syncMotion(motionQuery);
+					motionQuery.addEventListener('change', syncMotion);
+				"
+				autoplay
+				muted
+				loop
+				playsinline
+				preload="metadata"
+				<?php echo $poster_url ? ' poster="' . esc_url( $poster_url ) . '"' : ''; ?>
+			>
+				<source src="<?php echo esc_url( $video_url ); ?>" type="video/mp4">
+			</video>
+		<?php elseif ( $image_id ) : ?>
 			<?php
 			echo wp_get_attachment_image(
 				$image_id,

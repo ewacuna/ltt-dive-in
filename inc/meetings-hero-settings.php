@@ -48,6 +48,7 @@ function ltt_dive_in_get_meetings_hero_args( $post_id = 0, $scroll_target = null
 
 	$links    = array();
 	$icon_id  = 0;
+	$video_id = 0;
 	$title    = get_the_title( $post_id );
 	$text     = has_excerpt( $post_id ) ? get_the_excerpt( $post_id ) : '';
 	$image_id = get_post_thumbnail_id( $post_id );
@@ -68,7 +69,12 @@ function ltt_dive_in_get_meetings_hero_args( $post_id = 0, $scroll_target = null
 			get_field( 'ltt_dive_in_page_hero_primary_link', $post_id ),
 			get_field( 'ltt_dive_in_page_hero_secondary_link', $post_id ),
 		);
-		$icon_id = absint( get_field( 'ltt_dive_in_meetings_hero_icon', $post_id ) );
+		$icon_id  = absint( get_field( 'ltt_dive_in_meetings_hero_icon', $post_id ) );
+		$video_id = absint( get_field( 'ltt_dive_in_meetings_hero_video', $post_id ) );
+
+		if ( $video_id && 'video/mp4' !== get_post_mime_type( $video_id ) ) {
+			$video_id = 0;
+		}
 	}
 
 	return array(
@@ -79,6 +85,7 @@ function ltt_dive_in_get_meetings_hero_args( $post_id = 0, $scroll_target = null
 		'links'         => $links,
 		'scroll_target' => $scroll_target,
 		'icon_id'       => $icon_id,
+		'video_id'      => $video_id,
 	);
 }
 

@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 return array(
-	'updated'         => '2026-11-23',
+	'updated'         => '2026-11-30',
 	'title'           => __( 'Page Header', 'ltt-dive-in' ),
 	'group'           => 'pages',
 	'order'           => 20,
@@ -35,6 +35,10 @@ return array(
 		array(
 			'label'       => __( 'Immersive Hero icon (SVG)', 'ltt-dive-in' ),
 			'description' => __( 'Only for Immersive Hero. A transparent SVG shown with the title. Leave it empty for the default icon.', 'ltt-dive-in' ),
+		),
+		array(
+			'label'       => __( 'Immersive Hero video (MP4)', 'ltt-dive-in' ),
+			'description' => __( 'Only for Immersive Hero. Optional. A short, silent MP4 that plays in a loop behind the title, in place of the featured image. The featured image still shows while the video loads, and the video stays paused for visitors who turned on reduced motion. Keep the file small, ideally under 10 MB. Leave it empty to show only the featured image.', 'ltt-dive-in' ),
 		),
 		array(
 			'label'       => __( 'Header background', 'ltt-dive-in' ),

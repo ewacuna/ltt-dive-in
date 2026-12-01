@@ -94,6 +94,26 @@ function ltt_dive_in_register_section_navigation() {
 					),
 				),
 				array(
+					'key'                => 'field_ltt_dive_in_meetings_hero_video',
+					'name'               => 'ltt_dive_in_meetings_hero_video',
+					'label'              => __( 'Immersive Hero video (MP4)', 'ltt-dive-in' ),
+					'type'               => 'file',
+					'instructions'       => __( 'Optional. A short, silent MP4 that plays in a loop behind the title. The featured image shows while it loads and for visitors who prefer reduced motion. Leave blank to show only the featured image.', 'ltt-dive-in' ),
+					'required'           => 0,
+					'return_format'      => 'id',
+					'library'            => 'all',
+					'mime_types'         => 'mp4',
+					'conditional_logic'  => array(
+						array(
+							array(
+								'field'    => 'field_ltt_dive_in_page_header_hero_variant',
+								'operator' => '==',
+								'value'    => 'meetings',
+							),
+						),
+					),
+				),
+				array(
 					'key'           => 'field_ltt_dive_in_page_header_background',
 					'name'          => 'ltt_dive_in_page_header_background',
 					'label'         => __( 'Header background', 'ltt-dive-in' ),
