@@ -745,6 +745,51 @@ function ltt_dive_in_register_current_conditions_tab_fields() {
 add_action( 'acf/init', 'ltt_dive_in_register_current_conditions_tab_fields' );
 
 /**
+ * Register the hero title override for the Current Conditions parent page.
+ */
+function ltt_dive_in_register_current_conditions_hero_fields() {
+	if ( ! function_exists( 'acf_add_local_field_group' ) ) {
+		return;
+	}
+
+	acf_add_local_field_group(
+		array(
+			'key'          => 'group_ltt_dive_in_current_conditions_hero',
+			'title'        => __( 'LTT Dive In — Current Conditions Hero', 'ltt-dive-in' ),
+			'fields'       => array(
+				array(
+					'key'          => 'field_ltt_dive_in_current_conditions_hero_title',
+					'label'        => __( 'Hero title', 'ltt-dive-in' ),
+					'name'         => 'ltt_dive_in_current_conditions_hero_title',
+					'type'         => 'text',
+					'instructions' => __( 'The big title at the top of Current Conditions and its tabs. Leave blank to use the page title. The text below it comes from the page excerpt.', 'ltt-dive-in' ),
+					'maxlength'    => 60,
+				),
+			),
+			'location'     => array(
+				array(
+					array(
+						'param'    => 'page_template',
+						'operator' => '==',
+						'value'    => 'templates/current-conditions.php',
+					),
+					array(
+						'param'    => 'page_type',
+						'operator' => '==',
+						'value'    => 'top_level',
+					),
+				),
+			),
+			'position'     => 'side',
+			'style'        => 'default',
+			'active'       => true,
+			'show_in_rest' => 1,
+		)
+	);
+}
+add_action( 'acf/init', 'ltt_dive_in_register_current_conditions_hero_fields' );
+
+/**
  * Resolve the live module and its settings for a Current Conditions tab.
  *
  * @param int $post_id Tab page ID.
@@ -1076,15 +1121,16 @@ add_action( 'save_post_page', 'ltt_dive_in_clear_weather_tab_page_cache' );
 add_action( 'deleted_post', 'ltt_dive_in_clear_weather_tab_page_cache' );
 
 /**
- * Build the compact hero arguments from the parent page's title and excerpt.
+ * Build the compact hero arguments from the parent page's hero title (or page title) and excerpt.
  *
  * @return array
  */
 function ltt_dive_in_get_current_conditions_hero_args() {
 	$hub_id = ltt_dive_in_get_current_conditions_hub_id();
+	$title  = function_exists( 'get_field' ) ? get_field( 'ltt_dive_in_current_conditions_hero_title', $hub_id ) : '';
 
 	return array(
-		'title'         => get_the_title( $hub_id ),
+		'title'         => is_string( $title ) && '' !== trim( $title ) ? trim( $title ) : get_the_title( $hub_id ),
 		'heading_level' => get_queried_object_id() === $hub_id ? 'h1' : 'p',
 		'text'          => has_excerpt( $hub_id ) ? get_the_excerpt( $hub_id ) : '',
 	);

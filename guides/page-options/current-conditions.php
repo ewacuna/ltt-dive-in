@@ -10,22 +10,26 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 return array(
-	'updated'         => '2026-11-25',
+	'updated'         => '2026-11-30',
 	'title'           => __( 'Current Conditions pages', 'ltt-dive-in' ),
 	'group'           => 'templates',
 	'order'           => 10,
 	'icon'            => 'cloud',
 	'where'           => __( 'Page editor, "Current Conditions Tab" box below the content, on pages using the Current Conditions template', 'ltt-dive-in' ),
-	'applies'         => __( 'The Current Conditions page and its child pages (Weather, Roads, Webcam). The box only appears on the child pages.', 'ltt-dive-in' ),
+	'applies'         => __( 'The Current Conditions page and its child pages (Weather, Roads, Webcam). The Current Conditions Tab box only appears on the child pages. The Hero title box only appears on the Current Conditions page itself.', 'ltt-dive-in' ),
 	'short'           => __( 'The Weather, Roads, and Webcam pages with live information.', 'ltt-dive-in' ),
 	'summary'         => __( 'Current Conditions is a parent page with child pages, one per tab: Weather, Roads, and Webcam. They share the same top section and a row of tabs. Each child page picks one live module (weather, roads, or cameras) and sets it up in the Current Conditions Tab box. Visitors can switch tabs without the whole page reloading.', 'ltt-dive-in' ),
 	'steps'           => array(
 		__( 'Create the page as a child of Current Conditions (in the sidebar, <strong>Page → Parent</strong>) and choose the <strong>Current Conditions</strong> template.', 'ltt-dive-in' ),
-		__( 'Write the page title and excerpt. They appear as the tab\'s heading and intro. The big title at the top comes from the parent page.', 'ltt-dive-in' ),
+		__( 'Write the page title and excerpt. They appear as the tab\'s heading and intro. The big title at the top comes from the parent page: its Hero title, or its page title when Hero title is blank.', 'ltt-dive-in' ),
 		__( 'In <strong>Page Header</strong>, set <strong>Section menu</strong> to the Current Conditions menu so the tabs appear, and add the page to that menu in Appearance → Menus.', 'ltt-dive-in' ),
 		__( 'In the Current Conditions Tab box, pick the <strong>Live module</strong> and fill in its settings.', 'ltt-dive-in' ),
 	),
 	'fields'          => array(
+		array(
+			'label'       => __( 'Hero title', 'ltt-dive-in' ),
+			'description' => __( 'On the Current Conditions page only, in the sidebar. The big title at the top of Current Conditions and all its tabs, up to 60 characters. Leave it blank to use the page title. The text under it is the Current Conditions page excerpt. Changing it here does not rename the page in menus or tabs.', 'ltt-dive-in' ),
+		),
 		array(
 			'label'       => __( 'Live module', 'ltt-dive-in' ),
 			'description' => __( '<strong>Current weather</strong>, <strong>Road conditions</strong>, <strong>Live cameras</strong>, or <strong>None</strong>. It appears under the tab intro. Each option shows its own settings, explained below.', 'ltt-dive-in' ),
