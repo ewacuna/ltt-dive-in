@@ -241,6 +241,22 @@ function ltt_dive_in_enqueue_assets() {
 		);
 	}
 
+	if ( ! $is_503_view && is_search() ) {
+		$search_style_path = LTT_DIVE_IN_DIR . '/assets/css/templates/search.css';
+
+		wp_enqueue_style(
+			'ltt-dive-in-search',
+			LTT_DIVE_IN_URI . '/assets/css/templates/search.css',
+			array( 'ltt-dive-in-style', 'ltt-dive-in-search-bar' ),
+			file_exists( $search_style_path ) ? (string) filemtime( $search_style_path ) : LTT_DIVE_IN_VERSION
+		);
+
+		// The "See More" section reuses the End Page Cluster Page Driver styles.
+		if ( ltt_dive_in_get_search_page_driver() ) {
+			wp_enqueue_style( 'ltt-dive-in-end-page-cluster' );
+		}
+	}
+
 	if ( ! $is_503_view && is_front_page() ) {
 		wp_enqueue_style(
 			'ltt-dive-in-front-page',
@@ -550,6 +566,7 @@ function ltt_dive_in_preload_fonts( $preload_resources ) {
 		|| ltt_dive_in_is_events_page()
 		|| ltt_dive_in_is_event_submission_page()
 		|| is_singular( array( 'post', 'listing' ) )
+		|| is_search()
 	) {
 		$preload_resources[] = array(
 			'href'        => LTT_DIVE_IN_URI . '/assets/fonts/big-caslon/Big-Caslon-Medium.woff2',

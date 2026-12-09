@@ -197,6 +197,11 @@ function ltt_dive_in_get_page_header_hero_variant( $post_id = 0 ) {
  * @return string Whitelisted CSS modifier suffix; existing pages default to solid.
  */
 function ltt_dive_in_get_page_header_background() {
+	// The search page has no page to edit; its header is set on Settings → Search Page.
+	if ( is_search() && function_exists( 'ltt_dive_in_get_search_header_background' ) ) {
+		return ltt_dive_in_get_search_header_background();
+	}
+
 	if ( ! is_page() || is_front_page() || is_page_template( 'templates/blank-canvas.php' ) || ! function_exists( 'get_field' ) ) {
 		return 'solid';
 	}

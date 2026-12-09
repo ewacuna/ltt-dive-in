@@ -230,6 +230,55 @@
         inset 0 0 0 1px #f9f9f9;
 }
 
+/* Search page hero field (Figma 3915:2116): 633px wide at most, 64px tall. */
+.ltt-search-bar--hero {
+    --search-bar-background: rgba(2, 22, 43, 0.1);
+    --search-bar-border: rgba(199, 209, 216, 0.5);
+    --search-bar-color: #ffffff;
+    --search-bar-placeholder: #ffffff;
+    width: min(100%, 39.5625rem);
+    min-height: 4rem;
+    gap: 0;
+    padding: 0.25rem 0.9375rem 0.3125rem 1.25rem;
+    border-radius: 5.625rem;
+    box-shadow: 0 0.25rem 0.25rem rgba(0, 0, 0, 0.25);
+}
+
+/* Matches the global input reset's specificity so the size holds on every breakpoint. */
+.ltt-search-bar.ltt-search-bar--hero input.ltt-search-bar__input[type="search"] {
+    font-size: 1.1875rem;
+    font-weight: 500;
+}
+
+.ltt-search-bar--hero .ltt-search-bar__input::placeholder {
+    font-weight: 700;
+}
+
+.ltt-search-bar--hero .ltt-search-bar__submit {
+    width: 2.75rem;
+    height: 2.75rem;
+    flex: 0 0 2.75rem;
+}
+
+.ltt-search-bar--hero .ltt-search-bar__submit img {
+    display: block;
+    width: 2.75rem;
+    height: 2.4375rem;
+}
+
+.ltt-search-bar--hero .ltt-search-bar__submit:focus-visible {
+    border-radius: 50%;
+    outline: 2px solid #ffffff;
+    outline-offset: 2px;
+}
+
+.ltt-search-bar--hero:focus-within {
+    border-color: #f9f9f9;
+    box-shadow:
+        0 0.25rem 0.25rem rgba(0, 0, 0, 0.25),
+        inset 0 0 0 1px #f9f9f9;
+}
+
 @media (max-width: 991.98px) {
     .ltt-search-bar--error {
         height: 2rem;
@@ -242,11 +291,13 @@
 }
 
 @media (forced-colors: active) {
-    .ltt-search-bar--error {
+    .ltt-search-bar--error,
+    .ltt-search-bar--hero {
         border-color: CanvasText;
     }
 
-    .ltt-search-bar--error:focus-within {
+    .ltt-search-bar--error:focus-within,
+    .ltt-search-bar--hero:focus-within {
         outline: 2px solid Highlight;
         outline-offset: 2px;
     }
