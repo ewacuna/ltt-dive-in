@@ -3,7 +3,7 @@
  * Search Page settings: the search hero image and the "See More" section.
  *
  * The search results page has no post to hold its content, so both live on
- * Settings → Search Page, with the header background. The group is PHP-registered because it reuses the
+ * Settings → Search Page, with the header background and the no-results icon and message. The group is PHP-registered because it reuses the
  * shared Page Driver header fields from inc/blog-settings.php.
  *
  * @package LTT_Dive_In
@@ -78,6 +78,34 @@ function ltt_dive_in_register_search_settings() {
 						),
 						'default_value' => 'gradient',
 						'return_format' => 'value',
+					),
+					array(
+						'key'   => 'field_ltt_dive_in_search_empty_tab',
+						'label' => __( 'No results', 'ltt-dive-in' ),
+						'name'  => '',
+						'type'  => 'tab',
+					),
+					array(
+						'key'           => 'field_ltt_dive_in_search_empty_icon',
+						'label'         => __( 'Icon', 'ltt-dive-in' ),
+						'name'          => 'ltt_dive_in_search_empty_icon',
+						'type'          => 'image',
+						'instructions'  => __( 'Optional. A small decorative icon above the message when a search finds nothing. An SVG or PNG works best; it shows 60 pixels tall. Leave empty to use the default lake icon.', 'ltt-dive-in' ),
+						'return_format' => 'id',
+						'preview_size'  => 'thumbnail',
+						'library'       => 'all',
+						'mime_types'    => 'svg,png,webp',
+					),
+					array(
+						'key'           => 'field_ltt_dive_in_search_empty_message',
+						'label'         => __( 'Message', 'ltt-dive-in' ),
+						'name'          => 'ltt_dive_in_search_empty_message',
+						'type'          => 'textarea',
+						'instructions'  => __( 'Shown when a search finds nothing. Leave empty to use the default message.', 'ltt-dive-in' ),
+						'rows'          => 2,
+						'maxlength'     => 150,
+						'new_lines'     => '',
+						'default_value' => __( 'No results yet, curious for something else? Try searching again.', 'ltt-dive-in' ),
 					),
 					array(
 						'key'   => 'field_ltt_dive_in_search_driver_tab',
@@ -211,6 +239,50 @@ function ltt_dive_in_get_search_hero_image() {
 		esc_url( get_theme_file_uri( 'assets/images/search/search-hero.webp' ) ),
 		esc_url( get_theme_file_uri( 'assets/images/search/search-hero-960.webp' ) )
 	);
+}
+
+/**
+ * Get the no-results icon markup.
+ *
+ * Uses the icon chosen on Settings → Search Page, or the bundled lake icon.
+ * The icon is decorative: the message below it carries the meaning.
+ *
+ * @return string Image HTML.
+ */
+function ltt_dive_in_get_search_empty_icon() {
+	$id = function_exists( 'get_field' ) ? absint( get_field( 'field_ltt_dive_in_search_empty_icon', 'option', false ) ) : 0;
+	if ( $id && 'attachment' === get_post_type( $id ) && in_array( get_post_mime_type( $id ), array( 'image/svg+xml', 'image/png', 'image/webp' ), true ) ) {
+		$html = wp_get_attachment_image(
+			$id,
+			'medium',
+			false,
+			array(
+				'class'   => 'search-page__empty-icon',
+				'alt'     => '',
+				'loading' => 'lazy',
+			)
+		);
+		if ( $html ) {
+			return $html;
+		}
+	}
+
+	return sprintf(
+		'<img class="search-page__empty-icon" src="%s" width="77" height="60" alt="" loading="lazy">',
+		esc_url( get_theme_file_uri( 'assets/images/search/no-results-icon.svg' ) )
+	);
+}
+
+/**
+ * Get the no-results message.
+ *
+ * @return string Plain text.
+ */
+function ltt_dive_in_get_search_empty_message() {
+	// Read by field key so an unsaved screen still uses the default.
+	$message = function_exists( 'get_field' ) ? trim( (string) get_field( 'field_ltt_dive_in_search_empty_message', 'option' ) ) : '';
+
+	return '' !== $message ? $message : __( 'No results yet, curious for something else? Try searching again.', 'ltt-dive-in' );
 }
 
 /**

@@ -95,14 +95,50 @@ body.search .site-header {
     padding-block: clamp(3rem, 7vw, 6rem);
 }
 
+/* No results (Figma 3915:2340). Raleway SemiBold maps to Gotham 500 (DESIGN.md). */
+.search-page__results--empty {
+    padding: 12.5rem 4rem;
+    background: #ffffff;
+}
+
 .search-page__empty {
-    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
     text-align: center;
+}
+
+.search-page__empty-icon {
+    display: block;
+    width: auto;
+    max-width: 6rem;
+    height: 3.75rem;
+    object-fit: contain;
+}
+
+.search-page__empty-message {
+    max-width: 26.75rem;
+    margin: 0;
+    color: #6f6d7c;
+    font-size: 1.25rem;
+    font-synthesis: none;
+    font-weight: 500;
+    line-height: 1.2;
+    text-wrap: balance;
 }
 
 @media (max-width: 767.98px) {
     .search-hero {
         padding: 1.5rem;
+    }
+
+    .search-page__results--empty {
+        padding: 6rem 1.5rem;
+    }
+
+    .search-page__empty-message {
+        font-size: 1.125rem;
     }
 
     .search-hero__title {

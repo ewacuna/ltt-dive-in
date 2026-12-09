@@ -20,8 +20,8 @@ return array(
 		'slug'       => 'ltt-dive-in-search-settings',
 		'capability' => 'manage_options',
 	),
-	'short'           => __( 'The header style and photo at the top of the search page, and the "See More" cards at the bottom.', 'ltt-dive-in' ),
-	'summary'         => __( 'The search page is built by the site, so it has no page to edit. Its top section shows the "Search" title and the search box over a photo. The bottom section shows three photo cards that point visitors to other parts of the site. This screen sets both. It has two tabs: <strong>Hero</strong> and <strong>See More</strong>.', 'ltt-dive-in' ),
+	'short'           => __( 'The header, photo, no-results message, and "See More" cards of the search page.', 'ltt-dive-in' ),
+	'summary'         => __( 'The search page is built by the site, so it has no page to edit. Its top section shows the "Search" title and the search box over a photo. When a search finds nothing, an icon and a short message take the place of the results. The bottom section shows three photo cards that point visitors to other parts of the site. This screen sets all three. It has three tabs: <strong>Hero</strong>, <strong>No results</strong>, and <strong>See More</strong>.', 'ltt-dive-in' ),
 	'shows'           => array(
 		__( 'The search results page, after a visitor searches the site.', 'ltt-dive-in' ),
 	),
@@ -33,6 +33,14 @@ return array(
 		array(
 			'label'       => __( 'Header background (Hero tab)', 'ltt-dive-in' ),
 			'description' => __( 'How the menu bar at the top looks on the search page: Navy gradient, as in the design, or Solid navy.', 'ltt-dive-in' ),
+		),
+		array(
+			'label'       => __( 'Icon (No results tab)', 'ltt-dive-in' ),
+			'description' => __( 'The small picture shown when a search finds nothing. Use an SVG or PNG with a transparent background; it shows 60 pixels tall. Leave it empty to use the default lake icon.', 'ltt-dive-in' ),
+		),
+		array(
+			'label'       => __( 'Message (No results tab)', 'ltt-dive-in' ),
+			'description' => __( 'The text under the icon. Up to 150 characters. Leave it empty to use the default: "No results yet, curious for something else? Try searching again."', 'ltt-dive-in' ),
 		),
 		array(
 			'label'       => __( 'Category tag', 'ltt-dive-in' ),

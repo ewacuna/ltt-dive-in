@@ -16,7 +16,7 @@ $search_page_driver = ltt_dive_in_get_search_page_driver();
 <main id="primary" class="site-main search-main">
 	<?php get_template_part( 'template-parts/sections/search-hero', null, array( 'has_results' => $search_has_results ) ); ?>
 
-	<section class="search-page__results container" aria-labelledby="search-results-title">
+	<section class="search-page__results<?php echo $search_has_results ? ' container' : ' search-page__results--empty'; ?>" aria-labelledby="search-results-title">
 		<h2 id="search-results-title" class="screen-reader-text">
 			<?php
 			printf(
@@ -38,7 +38,10 @@ $search_page_driver = ltt_dive_in_get_search_page_driver();
 			</div>
 			<?php the_posts_pagination(); ?>
 		<?php else : ?>
-			<p class="search-page__empty"><?php esc_html_e( 'No results matched your search. Try different keywords.', 'ltt-dive-in' ); ?></p>
+			<div class="search-page__empty">
+				<?php echo ltt_dive_in_get_search_empty_icon(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built from WordPress image APIs and escaped values. ?>
+				<p class="search-page__empty-message"><?php echo esc_html( ltt_dive_in_get_search_empty_message() ); ?></p>
+			</div>
 		<?php endif; ?>
 	</section>
 
