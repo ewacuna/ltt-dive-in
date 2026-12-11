@@ -6,7 +6,7 @@
       {"key":"field_ltt_dive_in_map_place_name","label":"Name","name":"name","type":"text","instructions":"","required":1,"maxlength":40,"parent_repeater":"field_ltt_dive_in_map_places"},
       {"key":"field_ltt_dive_in_map_place_image","label":"Image","name":"image","type":"image","instructions":"Optional. Choose a decorative landscape image.","return_format":"id","preview_size":"medium","library":"all","mime_types":"jpg,jpeg,png,webp","parent_repeater":"field_ltt_dive_in_map_places"},
       {"key":"field_ltt_dive_in_map_place_region","label":"Region","name":"region","type":"text","instructions":"Optional. Add a short region or area name.","maxlength":60,"parent_repeater":"field_ltt_dive_in_map_places"},
-      {"key":"field_ltt_dive_in_map_place_description","label":"Description","name":"description","type":"textarea","instructions":"Optional. Briefly describe the destination.","maxlength":600,"rows":4,"new_lines":"","parent_repeater":"field_ltt_dive_in_map_places"},
+      {"key":"field_ltt_dive_in_map_place_description","label":"Description","name":"description","type":"textarea","instructions":"Optional. Briefly describe the destination.","maxlength":800,"rows":4,"new_lines":"","parent_repeater":"field_ltt_dive_in_map_places"},
       {"key":"field_ltt_dive_in_map_place_latitude","label":"Latitude","name":"latitude","type":"number","instructions":"Enter the latitude in decimal degrees. It comes first in a coordinate pair.","required":1,"min":-90,"max":90,"step":"any","wrapper":{"width":"50"},"parent_repeater":"field_ltt_dive_in_map_places"},
       {"key":"field_ltt_dive_in_map_place_longitude","label":"Longitude","name":"longitude","type":"number","instructions":"Enter the longitude in decimal degrees. It comes second in a coordinate pair.","required":1,"min":-180,"max":180,"step":"any","wrapper":{"width":"50"},"parent_repeater":"field_ltt_dive_in_map_places"},
       {"key":"field_ltt_dive_in_map_place_link","label":"Link","name":"link","type":"link","instructions":"Optional. Enter a descriptive label and choose a destination.","return_format":"array","parent_repeater":"field_ltt_dive_in_map_places"}
@@ -26,5 +26,5 @@
   "instruction_placement":"label",
   "active":true,
   "show_in_rest":0,
-  "modified":1795183890
+  "modified":1797023193
 }

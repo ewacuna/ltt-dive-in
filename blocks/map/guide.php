@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 return array(
-	'updated'         => '2026-11-23',
+	'updated'         => '2026-12-11',
 	'summary'         => __( 'An interactive map of Lake Tahoe. You add two kinds of points: destinations, which visitors click to see a photo, description, and link, and attractions, which are small icons that mark things like trails, beaches, or lighthouses. There is an optional snow effect too.', 'ltt-dive-in' ),
 	'where'           => __( 'Pages and blog posts.', 'ltt-dive-in' ),
 	'steps'           => array(
@@ -38,7 +38,7 @@ return array(
 		),
 		array(
 			'label'       => __( 'Description', 'ltt-dive-in' ),
-			'description' => __( 'A few sentences about the place. Up to 600 characters.', 'ltt-dive-in' ),
+			'description' => __( 'A few sentences about the place. Up to 800 characters. Longer text scrolls inside the details box.', 'ltt-dive-in' ),
 		),
 		array(
 			'label'       => __( 'Latitude', 'ltt-dive-in' ),
