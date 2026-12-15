@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 return array(
-	'updated'         => '2026-11-26',
+	'updated'         => '2026-12-15',
 	'summary'         => __( 'Shows upcoming events from the Seeker event calendar. You never type event details here: names, dates, photos, venues, and ticket links all come from Seeker and update on their own. This block only decides which events to show and how. It has three layouts: a big rotating feature, a filterable list, and a carousel.', 'ltt-dive-in' ),
 	'where'           => __( 'Pages and blog posts.', 'ltt-dive-in' ),
 	'steps'           => array(
@@ -76,7 +76,7 @@ return array(
 				),
 				array(
 					'label'       => __( 'Introduction', 'ltt-dive-in' ),
-					'description' => __( 'Up to three sentences under the heading.', 'ltt-dive-in' ),
+					'description' => __( 'Up to three sentences under the heading, 600 characters at most.', 'ltt-dive-in' ),
 				),
 				array(
 					'label'       => __( 'Primary link / Secondary link', 'ltt-dive-in' ),
