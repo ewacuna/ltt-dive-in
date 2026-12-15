@@ -246,7 +246,7 @@ function ltt_dive_in_register_page_driver_settings() {
 					'instructions' => '',
 					'rows'         => 3,
 					'new_lines'    => '',
-					'maxlength'    => 240,
+					'maxlength'    => 450,
 				),
 				array(
 					'key'           => 'field_ltt_dive_in_page_driver_cta',
