@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Register the internal page hero button fields.
+ * Register the internal page hero title and button fields.
  */
 function ltt_dive_in_register_page_hero_settings() {
 	if ( ! function_exists( 'acf_add_local_field_group' ) ) {
@@ -21,8 +21,16 @@ function ltt_dive_in_register_page_hero_settings() {
 		array(
 			'key'         => 'group_ltt_dive_in_page_hero',
 			'title'       => __( 'LTT Dive In — Page Hero', 'ltt-dive-in' ),
-			'description' => __( 'Add up to two buttons to the page hero.', 'ltt-dive-in' ),
+			'description' => __( 'Change the page hero title and add up to two buttons.', 'ltt-dive-in' ),
 			'fields'      => array(
+				array(
+					'key'          => 'field_ltt_dive_in_page_hero_title',
+					'label'        => __( 'Hero title', 'ltt-dive-in' ),
+					'name'         => 'ltt_dive_in_page_hero_title',
+					'type'         => 'text',
+					'instructions' => __( 'Optional. The big title at the top of this page. Leave blank to use the page title. It does not change menus or cards.', 'ltt-dive-in' ),
+					'maxlength'    => 80,
+				),
 				array(
 					'key'           => 'field_ltt_dive_in_page_hero_primary_link',
 					'label'         => __( 'Primary link', 'ltt-dive-in' ),
@@ -83,6 +91,19 @@ function ltt_dive_in_register_page_hero_settings() {
 add_action( 'acf/init', 'ltt_dive_in_register_page_hero_settings' );
 
 /**
+ * Get the hero title for a page: the Hero title field, or the page title when the field is blank.
+ *
+ * @param int $post_id Optional page ID. Defaults to the current post.
+ * @return string
+ */
+function ltt_dive_in_get_page_hero_title( $post_id = 0 ) {
+	$post_id = $post_id ? absint( $post_id ) : get_the_ID();
+	$title   = function_exists( 'get_field' ) ? get_field( 'ltt_dive_in_page_hero_title', $post_id ) : '';
+
+	return is_string( $title ) && '' !== trim( $title ) ? trim( $title ) : get_the_title( $post_id );
+}
+
+/**
  * Build the internal page hero arguments for the current post.
  *
  * @param string|null $scroll_target Fragment ID of the content following the hero. Defaults to the
@@ -104,7 +125,7 @@ function ltt_dive_in_get_page_hero_args( $scroll_target = null ) {
 	}
 
 	return array(
-		'title'         => get_the_title(),
+		'title'         => ltt_dive_in_get_page_hero_title(),
 		'heading_level' => 'h1',
 		'text'          => has_excerpt() ? get_the_excerpt() : '',
 		'image_id'      => get_post_thumbnail_id(),

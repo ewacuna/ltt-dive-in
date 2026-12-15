@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 return array(
-	'updated'         => '2026-11-30',
+	'updated'         => '2026-12-15',
 	'title'           => __( 'Page Header', 'ltt-dive-in' ),
 	'group'           => 'pages',
 	'order'           => 20,
@@ -26,7 +26,7 @@ return array(
 		),
 		array(
 			'label'       => __( 'Immersive Hero title', 'ltt-dive-in' ),
-			'description' => __( 'Only for Immersive Hero. Leave it empty to use the page title. Press Enter to choose where the title breaks into lines.', 'ltt-dive-in' ),
+			'description' => __( 'Only for Immersive Hero. Leave it empty to use the Hero title from the Page Hero box, or the page title when that is empty too. Press Enter to choose where the title breaks into lines.', 'ltt-dive-in' ),
 		),
 		array(
 			'label'       => __( 'Immersive Hero description', 'ltt-dive-in' ),

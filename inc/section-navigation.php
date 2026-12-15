@@ -40,7 +40,7 @@ function ltt_dive_in_register_section_navigation() {
 					'name'               => 'ltt_dive_in_meetings_hero_title',
 					'label'              => __( 'Immersive Hero title', 'ltt-dive-in' ),
 					'type'               => 'textarea',
-					'instructions'       => __( 'Leave blank to use the page title. Add line breaks to guide how the title wraps.', 'ltt-dive-in' ),
+					'instructions'       => __( 'Leave blank to use the Hero title from the Page Hero box, or the page title when that is blank too. Add line breaks to guide how the title wraps.', 'ltt-dive-in' ),
 					'rows'               => 3,
 					'new_lines'          => '',
 					'required'           => 0,

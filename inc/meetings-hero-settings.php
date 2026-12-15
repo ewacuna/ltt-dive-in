@@ -49,7 +49,7 @@ function ltt_dive_in_get_meetings_hero_args( $post_id = 0, $scroll_target = null
 	$links    = array();
 	$icon_id  = 0;
 	$video_id = 0;
-	$title    = get_the_title( $post_id );
+	$title    = ltt_dive_in_get_page_hero_title( $post_id );
 	$text     = has_excerpt( $post_id ) ? get_the_excerpt( $post_id ) : '';
 	$image_id = get_post_thumbnail_id( $post_id );
 
