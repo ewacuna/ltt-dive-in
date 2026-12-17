@@ -96,3 +96,11 @@ function ltt_dive_in_widgets_init() {
 	);
 }
 add_action( 'widgets_init', 'ltt_dive_in_widgets_init' );
+
+/**
+ * Process uploaded images on the server instead of in the browser.
+ *
+ * WordPress 7.1+ can resize images in the browser before uploading them. When
+ * that step fails, valid files are rejected as "corrupted".
+ */
+add_filter( 'wp_client_side_media_processing_enabled', '__return_false' );
