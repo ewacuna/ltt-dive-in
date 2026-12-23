@@ -64,7 +64,7 @@ return array(
 		),
 		array(
 			'label'       => __( 'Snow effect', 'ltt-dive-in' ),
-			'description' => __( 'Turn it on for the map with snow, or off for the map without snow. It is on by default. Each map has its own setting and visitors cannot change it. People who have reduced motion turned on in their device settings never see the snow.', 'ltt-dive-in' ),
+			'description' => __( 'Turn it on for the map with snow, or off for the map without snow. It is on by default. Each map has its own setting. People who have reduced motion turned on in their device settings never see the snow.', 'ltt-dive-in' ),
 		),
 	),
 	'tips'            => array(
