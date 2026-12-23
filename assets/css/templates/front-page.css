@@ -57,6 +57,7 @@
 
 .home-hero__heading {
 	position: relative;
+	margin-inline: -2.5rem;
 }
 
 .home-hero__title {
@@ -82,7 +83,8 @@
 	font-size: 9.9rem;
 	font-synthesis: none;
 	font-weight: 500;
-	letter-spacing: 0;
+	letter-spacing: 0.05em;
+	padding-inline-start: 0.05em;
 	/* Keep the glyphs inside the paint box: a cap-height-sized line clips the fill. */
 	line-height: 1;
 	overflow-wrap: anywhere;
