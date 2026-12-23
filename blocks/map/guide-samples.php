@@ -36,6 +36,9 @@ $attraction = static function ( $name, $icon, $latitude, $longitude ) {
 
 return array(
 	'default' => array(
+		'ltt_dive_in_map_heading'     => __( 'Let the Adventure Begin', 'ltt-dive-in' ),
+		'ltt_dive_in_map_intro'       => __( 'Explore the interactive map or select a place name to get to know each area of North Lake Tahoe.', 'ltt-dive-in' ),
+		'ltt_dive_in_map_button'      => ltt_dive_in_block_guide_link( __( 'See All Places', 'ltt-dive-in' ) ),
 		'ltt_dive_in_map_places'      => array(
 			$place( __( 'Tahoe City', 'ltt-dive-in' ), __( 'West Shore', 'ltt-dive-in' ), __( 'A walkable lakeside town with shops, restaurants, and the start of the Truckee River.', 'ltt-dive-in' ), 39.128, -120.205, 0, __( "Tahoe City &\nThe West Shore", 'ltt-dive-in' ) ),
 			$place( __( 'Kings Beach', 'ltt-dive-in' ), __( 'North Shore', 'ltt-dive-in' ), __( 'A wide sandy beach with calm, shallow water, popular with families.', 'ltt-dive-in' ), 39.252, -120.055, 1 ),

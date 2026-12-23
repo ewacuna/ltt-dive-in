@@ -23,6 +23,41 @@
     display: none;
 }
 
+/*
+ * Optional heading, introduction, and button. Figma shows the homepage map as
+ * a placeholder with no header, so this reuses the dark Page Drivers header:
+ * centered Big Caslon heading, 18px introduction, dark-standard button.
+ */
+.ltt-map__header {
+    display: grid;
+    justify-items: center;
+    gap: 1rem;
+    width: min(calc(100% - 4rem), 48rem);
+    margin-inline: auto;
+    padding-block: 3.125rem 2.5rem;
+    text-align: center;
+}
+
+.ltt-map__heading {
+    margin: 0;
+    font-family:
+        "Big Caslon", "Iowan Old Style", Baskerville, "Times New Roman", serif;
+    font-size: 3rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    line-height: 1;
+}
+
+.ltt-map__intro {
+    margin: 0.5rem 0 0;
+    font-size: 1.125rem;
+    line-height: 1.45;
+}
+
+.ltt-map__cta {
+    margin-top: 0.5rem;
+}
+
 .ltt-map__frame {
     position: relative;
     /* The prototype fills the viewport; the script fits the lake into whatever height results. */
@@ -453,6 +488,18 @@
 }
 
 @media (max-width: 767.98px) {
+    .ltt-map__header {
+        padding-block: 2.5rem 2rem;
+    }
+
+    .ltt-map__heading {
+        font-size: 2.5rem;
+    }
+
+    .ltt-map__intro {
+        font-size: 1rem;
+    }
+
     /* map.js raises --ltt-map-zoom-scale from 1 as the visitor zooms in. */
     .ltt-map {
         --ltt-map-icon-scale: 0.6;
@@ -515,6 +562,14 @@
 }
 
 @media (max-width: 575.98px) {
+    .ltt-map__header {
+        width: calc(100% - 2.5rem);
+    }
+
+    .ltt-map__heading {
+        font-size: 2.25rem;
+    }
+
     .ltt-map__fallback {
         width: calc(100% - 2rem);
     }

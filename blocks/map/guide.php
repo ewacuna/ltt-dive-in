@@ -10,15 +10,28 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 return array(
-	'updated'         => '2026-12-22',
-	'summary'         => __( 'An interactive map of Lake Tahoe. You add two kinds of points: destinations, which visitors click to see a photo, description, and link, and attractions, which are small icons that mark things like trails, beaches, or lighthouses. You also choose if the map shows falling snow or not.', 'ltt-dive-in' ),
+	'updated'         => '2026-12-23',
+	'summary'         => __( 'An interactive map of Lake Tahoe. You add two kinds of points: destinations, which visitors click to see a photo, description, and link, and attractions, which are small icons that mark things like trails, beaches, or lighthouses. You also choose if the map shows falling snow or not, and you can add a heading, a short introduction, and a button above the map.', 'ltt-dive-in' ),
 	'where'           => __( 'Pages and blog posts.', 'ltt-dive-in' ),
 	'steps'           => array(
 		__( 'Click the + button, open <strong>LTT Blocks</strong>, and add <strong>Map</strong>.', 'ltt-dive-in' ),
+		__( 'If you want a header above the map, fill in the heading, introduction, and button. Leave them empty to show only the map.', 'ltt-dive-in' ),
 		__( 'Add your destinations and attractions with their coordinates.', 'ltt-dive-in' ),
 		__( 'Update the page and open it to see the map. The editor only shows a summary box, not the real map.', 'ltt-dive-in' ),
 	),
 	'fields'          => array(
+		array(
+			'label'       => __( 'Heading', 'ltt-dive-in' ),
+			'description' => __( 'Optional. The title shown centered above the map, like "Let the Adventure Begin". Up to 80 characters.', 'ltt-dive-in' ),
+		),
+		array(
+			'label'       => __( 'Introduction', 'ltt-dive-in' ),
+			'description' => __( 'Optional. A sentence or two under the heading. Up to 300 characters.', 'ltt-dive-in' ),
+		),
+		array(
+			'label'       => __( 'Button', 'ltt-dive-in' ),
+			'description' => __( 'Optional. A button under the introduction, like "See All Places". It only shows when it has both a label and a link.', 'ltt-dive-in' ),
+		),
 		array(
 			'label'       => __( 'Destinations', 'ltt-dive-in' ),
 			'description' => __( 'The main places on the map. Up to 12. When a visitor selects one, its details open.', 'ltt-dive-in' ),

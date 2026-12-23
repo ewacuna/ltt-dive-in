@@ -2,6 +2,9 @@
   "key": "group_ltt_dive_in_map_block",
   "title": "LTT Dive In — Map",
   "fields": [
+    {"key":"field_ltt_dive_in_map_heading","label":"Heading","name":"ltt_dive_in_map_heading","type":"text","instructions":"Optional. Shown centered above the map.","maxlength":80},
+    {"key":"field_ltt_dive_in_map_intro","label":"Introduction","name":"ltt_dive_in_map_intro","type":"textarea","instructions":"Optional. A short sentence or two under the heading.","maxlength":300,"rows":3,"new_lines":""},
+    {"key":"field_ltt_dive_in_map_button","label":"Button","name":"ltt_dive_in_map_button","type":"link","instructions":"Optional. Enter a descriptive label and choose a destination.","return_format":"array"},
     {"key":"field_ltt_dive_in_map_places","label":"Destinations","name":"ltt_dive_in_map_places","type":"repeater","instructions":"Add the destinations visitors can select on the map.","min":0,"max":12,"layout":"block","collapsed":"field_ltt_dive_in_map_place_name","button_label":"Add destination","rows_per_page":20,"sub_fields":[
       {"key":"field_ltt_dive_in_map_place_name","label":"Name","name":"name","type":"text","instructions":"","required":1,"maxlength":40,"parent_repeater":"field_ltt_dive_in_map_places"},
       {"key":"field_ltt_dive_in_map_place_map_label","label":"Map label","name":"map_label","type":"textarea","instructions":"Optional. Text shown on the map instead of the name. Press Enter to split it into two lines.","maxlength":60,"rows":2,"new_lines":"","parent_repeater":"field_ltt_dive_in_map_places"},
@@ -27,5 +30,5 @@
   "instruction_placement":"label",
   "active":true,
   "show_in_rest":0,
-  "modified": 1798003445
+  "modified": 1798060266
 }
