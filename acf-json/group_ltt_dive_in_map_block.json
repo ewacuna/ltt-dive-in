@@ -18,7 +18,7 @@
       {"key":"field_ltt_dive_in_map_attraction_latitude","label":"Latitude","name":"latitude","type":"number","required":1,"min":-90,"max":90,"step":"any","wrapper":{"width":"50"},"parent_repeater":"field_ltt_dive_in_map_attractions"},
       {"key":"field_ltt_dive_in_map_attraction_longitude","label":"Longitude","name":"longitude","type":"number","required":1,"min":-180,"max":180,"step":"any","wrapper":{"width":"50"},"parent_repeater":"field_ltt_dive_in_map_attractions"}
     ]},
-    {"key":"field_ltt_dive_in_map_snow","label":"Snow effect","name":"ltt_dive_in_map_snow","type":"true_false","instructions":"On: the map shows falling snow. Off: the map without snow. Visitors cannot change it.","default_value":1,"ui":1}
+    {"key":"field_ltt_dive_in_map_snow","label":"Snow effect","name":"ltt_dive_in_map_snow","type":"true_false","instructions":"On: the map shows falling snow. Off: the map without snow.","default_value":1,"ui":1}
   ],
   "location":[[{"param":"block","operator":"==","value":"ltt-dive-in/map"}]],
   "position":"normal",
@@ -27,5 +27,5 @@
   "instruction_placement":"label",
   "active":true,
   "show_in_rest":0,
-  "modified": 1798002142
+  "modified": 1798003445
 }
