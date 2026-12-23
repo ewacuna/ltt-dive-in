@@ -4,7 +4,8 @@
   "fields": [
     {"key":"field_ltt_dive_in_map_places","label":"Destinations","name":"ltt_dive_in_map_places","type":"repeater","instructions":"Add the destinations visitors can select on the map.","min":0,"max":12,"layout":"block","collapsed":"field_ltt_dive_in_map_place_name","button_label":"Add destination","rows_per_page":20,"sub_fields":[
       {"key":"field_ltt_dive_in_map_place_name","label":"Name","name":"name","type":"text","instructions":"","required":1,"maxlength":40,"parent_repeater":"field_ltt_dive_in_map_places"},
-      {"key":"field_ltt_dive_in_map_place_image","label":"Image","name":"image","type":"image","instructions":"Optional. Choose a decorative landscape image.","return_format":"id","preview_size":"medium","library":"all","mime_types":"jpg,jpeg,png,webp","parent_repeater":"field_ltt_dive_in_map_places"},
+      {"key":"field_ltt_dive_in_map_place_map_label","label":"Map label","name":"map_label","type":"textarea","instructions":"Optional. Text shown on the map instead of the name. Press Enter to split it into two lines.","maxlength":60,"rows":2,"new_lines":"","parent_repeater":"field_ltt_dive_in_map_places"},
+      {"key":"field_ltt_dive_in_map_place_image","label":"Image","name":"image","type":"image","instructions":"Optional. Choose a decorative portrait image. It is cropped to 7:10.","return_format":"id","preview_size":"medium","library":"all","mime_types":"jpg,jpeg,png,webp","parent_repeater":"field_ltt_dive_in_map_places"},
       {"key":"field_ltt_dive_in_map_place_region","label":"Region","name":"region","type":"text","instructions":"Optional. Add a short region or area name.","maxlength":60,"parent_repeater":"field_ltt_dive_in_map_places"},
       {"key":"field_ltt_dive_in_map_place_description","label":"Description","name":"description","type":"textarea","instructions":"Optional. Briefly describe the destination.","maxlength":800,"rows":4,"new_lines":"","parent_repeater":"field_ltt_dive_in_map_places"},
       {"key":"field_ltt_dive_in_map_place_latitude","label":"Latitude","name":"latitude","type":"number","instructions":"Enter the latitude in decimal degrees. It comes first in a coordinate pair.","required":1,"min":-90,"max":90,"step":"any","wrapper":{"width":"50"},"parent_repeater":"field_ltt_dive_in_map_places"},
@@ -17,7 +18,7 @@
       {"key":"field_ltt_dive_in_map_attraction_latitude","label":"Latitude","name":"latitude","type":"number","required":1,"min":-90,"max":90,"step":"any","wrapper":{"width":"50"},"parent_repeater":"field_ltt_dive_in_map_attractions"},
       {"key":"field_ltt_dive_in_map_attraction_longitude","label":"Longitude","name":"longitude","type":"number","required":1,"min":-180,"max":180,"step":"any","wrapper":{"width":"50"},"parent_repeater":"field_ltt_dive_in_map_attractions"}
     ]},
-    {"key":"field_ltt_dive_in_map_snow","label":"Snow effect","name":"ltt_dive_in_map_snow","type":"true_false","instructions":"Show a snow animation visitors can pause.","default_value":1,"ui":1}
+    {"key":"field_ltt_dive_in_map_snow","label":"Snow effect","name":"ltt_dive_in_map_snow","type":"true_false","instructions":"On: the map shows falling snow. Off: the map without snow. Visitors cannot change it.","default_value":1,"ui":1}
   ],
   "location":[[{"param":"block","operator":"==","value":"ltt-dive-in/map"}]],
   "position":"normal",
@@ -26,5 +27,5 @@
   "instruction_placement":"label",
   "active":true,
   "show_in_rest":0,
-  "modified":1797023193
+  "modified": 1798002142
 }

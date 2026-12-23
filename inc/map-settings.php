@@ -204,6 +204,7 @@ function ltt_dive_in_prepare_map_places( $rows ) {
 
 		$places[] = array(
 			'name'        => $name,
+			'label'       => ltt_dive_in_get_map_label( isset( $row['map_label'] ) ? $row['map_label'] : '', $name ),
 			'region'      => isset( $row['region'] ) && is_string( $row['region'] ) ? trim( $row['region'] ) : '',
 			'description' => isset( $row['description'] ) && is_string( $row['description'] ) ? trim( $row['description'] ) : '',
 			'lngLat'      => array( $longitude, $latitude ),
@@ -213,6 +214,20 @@ function ltt_dive_in_prepare_map_places( $rows ) {
 	}
 
 	return $places;
+}
+
+/**
+ * Get the text drawn on the map for a destination.
+ *
+ * @param mixed  $label Saved map label, on one or two lines.
+ * @param string $name  Destination name, used when there is no label.
+ * @return string
+ */
+function ltt_dive_in_get_map_label( $label, $name ) {
+	$lines = is_string( $label ) ? preg_split( '/\R/', $label ) : array();
+	$lines = array_filter( array_map( 'trim', $lines ), 'strlen' );
+
+	return $lines ? implode( "\n", array_slice( $lines, 0, 2 ) ) : $name;
 }
 
 /**
@@ -235,12 +250,21 @@ function ltt_dive_in_get_map_image( $image_id ) {
 		return array();
 	}
 
+	// The card crops the photo to 7:10 (420 x 600px), so a wider photo has to
+	// load larger than the space it fills to stay sharp.
+	$ratio = $source[2] ? $source[1] / $source[2] : 1;
+	$sizes = sprintf(
+		'(max-width: 767.98px) calc(%1$svw - 24px), %2$dpx',
+		number_format( 100 * max( 1, $ratio * 10 / 7 ), 0, '.', '' ),
+		(int) max( 420, ceil( 600 * $ratio ) )
+	);
+
 	return array(
 		'src'    => $source[0],
 		'width'  => (int) $source[1],
 		'height' => (int) $source[2],
 		'srcset' => (string) wp_get_attachment_image_srcset( $image_id, 'medium_large' ),
-		'sizes'  => '(max-width: 600px) calc(100vw - 32px), 350px',
+		'sizes'  => $sizes,
 	);
 }
 
@@ -254,22 +278,22 @@ function ltt_dive_in_get_map_image( $image_id ) {
  */
 function ltt_dive_in_get_map_icons() {
 	return array(
-		'thunderbird' => array( 'label' => __( 'Lodge', 'ltt-dive-in' ), 'size' => 30 ),
+		'thunderbird' => array( 'label' => __( 'Lodge', 'ltt-dive-in' ), 'size' => 25 ),
 		'mansion'     => array( 'label' => __( 'Mansion', 'ltt-dive-in' ), 'size' => 25 ),
-		'rubicon'     => array( 'label' => __( 'Lighthouse', 'ltt-dive-in' ), 'size' => 24 ),
+		'rubicon'     => array( 'label' => __( 'Lighthouse', 'ltt-dive-in' ), 'size' => 25 ),
 		'vikingsholm' => array( 'label' => __( 'Castle', 'ltt-dive-in' ), 'size' => 25 ),
-		'boulder'     => array( 'label' => __( 'Boulders / beach', 'ltt-dive-in' ), 'size' => 30 ),
-		'waterfall'   => array( 'label' => __( 'Waterfall', 'ltt-dive-in' ), 'size' => 28 ),
-		'tree'        => array( 'label' => __( 'Forest / state park', 'ltt-dive-in' ), 'size' => 30 ),
-		'bicycle'     => array( 'label' => __( 'Bike trail', 'ltt-dive-in' ), 'size' => 35 ),
-		'trail'       => array( 'label' => __( 'Hiking trail', 'ltt-dive-in' ), 'size' => 30 ),
+		'boulder'     => array( 'label' => __( 'Boulders / beach', 'ltt-dive-in' ), 'size' => 25 ),
+		'waterfall'   => array( 'label' => __( 'Waterfall', 'ltt-dive-in' ), 'size' => 25 ),
+		'tree'        => array( 'label' => __( 'Forest / state park', 'ltt-dive-in' ), 'size' => 25 ),
+		'bicycle'     => array( 'label' => __( 'Bike trail', 'ltt-dive-in' ), 'size' => 25 ),
+		'trail'       => array( 'label' => __( 'Hiking trail', 'ltt-dive-in' ), 'size' => 25 ),
 		'airport'     => array( 'label' => __( 'Airport', 'ltt-dive-in' ), 'size' => 18 ),
-		'mountain'    => array( 'label' => __( 'Mountain', 'ltt-dive-in' ), 'size' => 30 ),
-		'lake'        => array( 'label' => __( 'Lake', 'ltt-dive-in' ), 'size' => 28 ),
-		'raft'        => array( 'label' => __( 'Rafting / river', 'ltt-dive-in' ), 'size' => 28 ),
-		'park'        => array( 'label' => __( 'Park', 'ltt-dive-in' ), 'size' => 28 ),
-		'historic'    => array( 'label' => __( 'Historic site', 'ltt-dive-in' ), 'size' => 28 ),
-		'water'       => array( 'label' => __( 'Water activity', 'ltt-dive-in' ), 'size' => 28 ),
+		'mountain'    => array( 'label' => __( 'Mountain', 'ltt-dive-in' ), 'size' => 25 ),
+		'lake'        => array( 'label' => __( 'Lake', 'ltt-dive-in' ), 'size' => 25 ),
+		'raft'        => array( 'label' => __( 'Rafting / river', 'ltt-dive-in' ), 'size' => 25 ),
+		'park'        => array( 'label' => __( 'Park', 'ltt-dive-in' ), 'size' => 25 ),
+		'historic'    => array( 'label' => __( 'Historic site', 'ltt-dive-in' ), 'size' => 25 ),
+		'water'       => array( 'label' => __( 'Water activity', 'ltt-dive-in' ), 'size' => 25 ),
 	);
 }
 
@@ -357,7 +381,7 @@ function ltt_dive_in_get_map_cartography() {
 		array( 'east-shore-trail', '#eeb040', 0.8 ),
 	);
 	$shields   = array(
-		array( '431-nevada', -119.925330, 39.292867 ),
+		array( '431-nevada', -119.935, 39.28 ),
 		array( '431-nevada', -119.816577, 39.382439 ),
 		array( '28-nevada', -119.926018, 39.144938 ),
 		array( '50-us', -119.845805, 39.117765 ),
@@ -365,13 +389,13 @@ function ltt_dive_in_get_map_cartography() {
 		array( '50-us', -119.574541, 39.269231 ),
 		array( '50-us', -120.055746, 38.825162 ),
 		array( '89-california', -120.182764, 39.381142 ),
-		array( '89-california', -120.210829, 39.255543 ),
+		array( '89-california', -120.207029, 39.280873 ),
 		array( '89-california', -120.116906, 39.008925 ),
 		array( '28-california', -120.096560, 39.203994 ),
 		array( '267-california', -120.098613, 39.272876 ),
 		array( 'i-80', -120.219945, 39.323618 ),
-		array( 'up-arrow', -119.972572, 39.319363, 30 ),
-		array( 'left-arrow', -120.365833, 39.319363, 30 ),
+		array( 'up-arrow', -119.967, 39.323, 30 ),
+		array( 'left-arrow', -120.25, 39.323, 30 ),
 	);
 
 	return array(
@@ -392,28 +416,32 @@ function ltt_dive_in_get_map_cartography() {
 		'areas'      => $data_uri . 'location-boundaries.geojson',
 		'shields'    => array_map(
 			static function ( $shield ) use ( $image_uri ) {
-				return array( 'image' => $image_uri . $shield[0] . '.png', 'lngLat' => array( $shield[1], $shield[2] ), 'size' => isset( $shield[3] ) ? $shield[3] : 25 );
+				return array( 'image' => $image_uri . $shield[0] . '.png', 'lngLat' => array( $shield[1], $shield[2] ), 'size' => isset( $shield[3] ) ? $shield[3] : 20 );
 			},
 			$shields
 		),
 		'towns'      => array(
-			array( 'name' => 'Tahoe Vista', 'lngLat' => array( -120.047206, 39.237776 ) ),
+			array( 'name' => 'Tahoe Vista', 'lngLat' => array( -120.047206, 39.24 ) ),
 			array( 'name' => 'Carnelian Bay', 'lngLat' => array( -120.070865, 39.229934 ) ),
-			array( 'name' => 'Tahoma', 'lngLat' => array( -120.129614, 39.067759 ) ),
-			array( 'name' => 'Homewood', 'lngLat' => array( -120.155455, 39.078207 ) ),
+			array( 'name' => 'Tahoma', 'lngLat' => array( -120.155, 39.067759 ) ),
+			array( 'name' => 'Homewood', 'lngLat' => array( -120.185, 39.078207 ) ),
 			array( 'name' => 'Meeks Bay', 'lngLat' => array( -120.122652, 39.037878 ) ),
+			array( 'name' => 'Emerald Bay', 'lngLat' => array( -120.091430, 38.963 ) ),
+			array( 'name' => 'Alpine Meadows', 'lngLat' => array( -120.230823, 39.177916 ) ),
 		),
 		'gateways'   => array(
 			array(
 				'lines'  => array( 'Sacramento,', 'Oakland,', '& San Francisco', 'International Airports' ),
-				'lngLat' => array( -120.356068, 39.303 ),
-				'anchor' => 'right',
+				'lngLat' => array( -120.235, 39.315 ),
+				'anchor' => 'top-right',
+				'align'  => 'right',
 			),
 			array(
 				'lines'    => array( 'Reno Tahoe', 'International', 'Airport' ),
 				'subtitle' => __( '45 mins', 'ltt-dive-in' ),
-				'lngLat'   => array( -119.9791, 39.303 ),
-				'anchor'   => 'left',
+				'lngLat'   => array( -119.9791, 39.315 ),
+				'anchor'   => 'top-left',
+				'align'    => 'left',
 			),
 		),
 	);

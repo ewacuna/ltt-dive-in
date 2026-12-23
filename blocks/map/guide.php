@@ -10,8 +10,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 return array(
-	'updated'         => '2026-12-11',
-	'summary'         => __( 'An interactive map of Lake Tahoe. You add two kinds of points: destinations, which visitors click to see a photo, description, and link, and attractions, which are small icons that mark things like trails, beaches, or lighthouses. There is an optional snow effect too.', 'ltt-dive-in' ),
+	'updated'         => '2026-12-22',
+	'summary'         => __( 'An interactive map of Lake Tahoe. You add two kinds of points: destinations, which visitors click to see a photo, description, and link, and attractions, which are small icons that mark things like trails, beaches, or lighthouses. You also choose if the map shows falling snow or not.', 'ltt-dive-in' ),
 	'where'           => __( 'Pages and blog posts.', 'ltt-dive-in' ),
 	'steps'           => array(
 		__( 'Click the + button, open <strong>LTT Blocks</strong>, and add <strong>Map</strong>.', 'ltt-dive-in' ),
@@ -26,11 +26,15 @@ return array(
 		array(
 			'label'       => __( 'Name', 'ltt-dive-in' ),
 			'required'    => true,
-			'description' => __( 'The place name, like "Emerald Bay". Up to 40 characters.', 'ltt-dive-in' ),
+			'description' => __( 'The place name, like "Tahoe City". It is the title of the details card. Up to 40 characters.', 'ltt-dive-in' ),
+		),
+		array(
+			'label'       => __( 'Map label', 'ltt-dive-in' ),
+			'description' => __( 'Optional. Fill it in when the text on the map should differ from the name, like "Tahoe City & The West Shore". Press Enter to split it into two lines. Up to 60 characters. If it is empty, the map shows the name.', 'ltt-dive-in' ),
 		),
 		array(
 			'label'       => __( 'Image', 'ltt-dive-in' ),
-			'description' => __( 'An optional landscape photo shown in the details.', 'ltt-dive-in' ),
+			'description' => __( 'An optional photo shown in the details. Use a portrait photo: it is cropped to a tall 7:10 shape.', 'ltt-dive-in' ),
 		),
 		array(
 			'label'       => __( 'Region', 'ltt-dive-in' ),
@@ -38,7 +42,7 @@ return array(
 		),
 		array(
 			'label'       => __( 'Description', 'ltt-dive-in' ),
-			'description' => __( 'A few sentences about the place. Up to 800 characters. Longer text scrolls inside the details box.', 'ltt-dive-in' ),
+			'description' => __( 'A few sentences about the place. Up to 800 characters. Longer text scrolls inside the details card.', 'ltt-dive-in' ),
 		),
 		array(
 			'label'       => __( 'Latitude', 'ltt-dive-in' ),
@@ -60,7 +64,7 @@ return array(
 		),
 		array(
 			'label'       => __( 'Snow effect', 'ltt-dive-in' ),
-			'description' => __( 'Shows falling snow over the map. It is on by default. Visitors can pause it, and it stays off for people who have reduced motion turned on in their device settings.', 'ltt-dive-in' ),
+			'description' => __( 'Turn it on for the map with snow, or off for the map without snow. It is on by default. Each map has its own setting and visitors cannot change it. People who have reduced motion turned on in their device settings never see the snow.', 'ltt-dive-in' ),
 		),
 	),
 	'tips'            => array(
@@ -70,6 +74,7 @@ return array(
 		__( 'Visitors who cannot use the map still get a plain list of the places, so write descriptions that make sense without the map.', 'ltt-dive-in' ),
 	),
 	'troubleshooting' => array(
+		__( 'I turned on the snow effect but I do not see snow.', 'ltt-dive-in' ) => __( 'Check that you updated the page. If you did, your device probably has reduced motion turned on, and the snow stays off for you.', 'ltt-dive-in' ),
 		__( 'The editor says "No Mapbox token is configured."', 'ltt-dive-in' ) => __( 'The map service is not connected. An administrator needs to add the Mapbox token under Settings → Map. Until then visitors see only the list of places.', 'ltt-dive-in' ),
 		__( 'I do not see the map in the editor.', 'ltt-dive-in' ) => __( 'That is expected. The editor shows a summary with how many destinations and attractions you added. Preview or view the page to see the map.', 'ltt-dive-in' ),
 	),

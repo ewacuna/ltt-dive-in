@@ -1,7 +1,7 @@
 /**
  * Mapbox enhancement for the Map block.
  *
- * Follows the client's map prototype: gold destination names open a popup,
+ * Follows the client's map prototype: gold destination names open a card,
  * attraction icons show their name on hover, focus, or tap, and theme-owned
  * roads, trails, shields, and labels are drawn over the Mapbox Studio style.
  * Every marker that does something is a native button. When Mapbox cannot
@@ -15,6 +15,9 @@
 	const strings = window.ltt_dive_in_map || {};
 	const canHover = window.matchMedia && window.matchMedia( '(hover: hover)' );
 	const reducedMotion = window.matchMedia && window.matchMedia( '(prefers-reduced-motion: reduce)' );
+	const smallScreen = window.matchMedia && window.matchMedia( '(max-width: 767.98px)' );
+	const LABEL_ZOOM_GROWTH = 0.5;
+	const LABEL_MAX_SCALE = 2.2;
 	const SNOW = {
 		density: 0.25,
 		intensity: 0.5,
@@ -58,8 +61,7 @@
 		image.height = size;
 		// The source images are not all square; contain them in the size box,
 		// as the prototype's background-size: contain did.
-		image.style.width = size + 'px';
-		image.style.height = size + 'px';
+		image.style.setProperty( '--ltt-map-image-size', size + 'px' );
 		image.decoding = 'async';
 
 		return image;
@@ -218,6 +220,11 @@
 							return;
 						}
 
+						// Only areas that open a destination look clickable.
+						map.getCanvas().style.cursor = destinations.some( function ( destination ) {
+							return destination.areaId === id;
+						} ) ? 'pointer' : '';
+
 						setAreaState( hoveredArea, hoveredArea === activeArea );
 						hoveredArea = id;
 						setAreaState( hoveredArea, true );
@@ -226,6 +233,7 @@
 					map.on( 'mouseleave', 'ltt-map-areas-hit', function () {
 						setAreaState( hoveredArea, hoveredArea === activeArea );
 						hoveredArea = null;
+						map.getCanvas().style.cursor = '';
 					} );
 
 					// Selecting an area opens its destination, the same result
@@ -253,7 +261,10 @@
 		 */
 		function popupContent( destination ) {
 			const place = destination.place;
-			const content = element( 'div', 'ltt-map__popup-body' );
+			const hasImage = place.image && place.image.src;
+			const content = element( 'div', 'ltt-map__popup-body' + ( hasImage ? ' ltt-map__popup-body--image' : '' ) );
+			const layout = element( 'div', 'ltt-map__popup-layout' );
+			const details = element( 'div', 'ltt-map__popup-details' );
 			const titleId = root.id + '-popup-title';
 			const close = element( 'button', 'ltt-map__popup-close' );
 			const closeIcon = element( 'span', '', '×' );
@@ -268,9 +279,9 @@
 			close.addEventListener( 'click', function () {
 				closeDestination( true );
 			} );
-			content.append( close );
+			content.append( close, layout );
 
-			if ( place.image && place.image.src ) {
+			if ( hasImage ) {
 				const image = element( 'img', 'ltt-map__popup-image' );
 
 				image.src = place.image.src;
@@ -284,20 +295,22 @@
 					image.sizes = place.image.sizes;
 				}
 
-				content.append( image );
+				layout.append( image );
 			}
+
+			layout.append( details );
 
 			const title = element( 'p', 'ltt-map__popup-title', place.name );
 
 			title.id = titleId;
-			content.append( title );
+			details.append( title );
 
 			if ( place.region ) {
-				content.append( element( 'p', 'ltt-map__popup-region', place.region ) );
+				details.append( element( 'p', 'ltt-map__popup-region', place.region ) );
 			}
 
 			if ( place.description ) {
-				content.append( element( 'p', 'ltt-map__popup-text', place.description ) );
+				details.append( element( 'p', 'ltt-map__popup-text', place.description ) );
 			}
 
 			if ( place.link && place.link.url ) {
@@ -311,10 +324,24 @@
 					link.append( element( 'span', 'screen-reader-text', ' ' + ( strings.newTab || '(opens in a new tab)' ) ) );
 				}
 
-				content.append( link );
+				details.append( link );
 			}
 
 			return content;
+		}
+
+		// Long text scrolls inside the card, so keyboard users must be able to
+		// focus whichever part scrolls at this screen size.
+		function makeScrollable( popup, titleId ) {
+			popup.querySelectorAll( '.ltt-map__popup-layout, .ltt-map__popup-text' ).forEach( function ( node ) {
+				const overflow = window.getComputedStyle( node ).overflowY;
+
+				if ( 'auto' === overflow && node.scrollHeight > node.clientHeight ) {
+					node.tabIndex = 0;
+					node.setAttribute( 'role', 'group' );
+					node.setAttribute( 'aria-labelledby', titleId );
+				}
+			} );
 		}
 
 		function closeDestination( returnFocus ) {
@@ -338,6 +365,10 @@
 			destination.element.setAttribute( 'aria-expanded', 'true' );
 			destination.popup.setDOMContent( popupContent( destination ) ).addTo( map );
 			selectArea( destination.areaId );
+			makeScrollable( destination.popup.getElement(), root.id + '-popup-title' );
+
+			// The card is centered in the map, which can be taller than the screen.
+			destination.popup.getElement().scrollIntoView( { block: 'nearest' } );
 
 			// Move focus into the popup only for keyboard activation, so a mouse
 			// click does not show a focus ring inside it.
@@ -354,7 +385,7 @@
 
 		function createDestinations() {
 			places.forEach( function ( place ) {
-				const button = element( 'button', 'ltt-map__destination', place.name );
+				const button = element( 'button', 'ltt-map__destination', place.label || place.name );
 				const destination = { place: place, element: button, areaId: null };
 
 				button.type = 'button';
@@ -366,7 +397,6 @@
 					closeOnClick: true,
 					focusAfterOpen: false,
 					maxWidth: 'none',
-					offset: 18,
 					className: 'ltt-map__popup',
 				} ).setLngLat( place.lngLat );
 
@@ -427,7 +457,6 @@
 					closeOnClick: false,
 					focusAfterOpen: false,
 					maxWidth: 'none',
-					offset: Math.round( attraction.size / 2 ) + 6,
 					className: 'ltt-map__tooltip',
 				} ).setLngLat( attraction.lngLat ).setDOMContent( label );
 
@@ -437,6 +466,8 @@
 						hideTooltips( tooltip );
 
 						if ( ! popup.isOpen() ) {
+							// Icons change size on phones, so measure at opening time.
+							popup.setOffset( Math.round( hoverImage.offsetHeight / 2 ) + 6 );
 							popup.addTo( map );
 
 							// WCAG 1.4.13: the pointer can move onto the tooltip
@@ -494,7 +525,7 @@
 					}
 				} );
 
-				new window.mapboxgl.Marker( { element: button, anchor: 'bottom' } ).setLngLat( attraction.lngLat ).addTo( map );
+				new window.mapboxgl.Marker( { element: button, anchor: 'center' } ).setLngLat( attraction.lngLat ).addTo( map );
 				tooltips.push( tooltip );
 			} );
 		}
@@ -528,7 +559,7 @@
 			} );
 
 			( cartography.gateways || [] ).forEach( function ( gateway ) {
-				const label = element( 'p', 'ltt-map__gateway ltt-map__gateway--' + gateway.anchor );
+				const label = element( 'p', 'ltt-map__gateway ltt-map__gateway--' + gateway.align );
 
 				( gateway.lines || [] ).forEach( function ( line, index ) {
 					if ( index ) {
@@ -547,55 +578,36 @@
 		}
 
 		/*
-		 * Snow, with a play/pause control styled like the native Mapbox
-		 * controls. WCAG 2.2.2 requires a way to pause continuous motion.
+		 * Snow. Editors turn it on per block; visitors have no control for it.
+		 * It never runs for visitors who ask for reduced motion.
 		 */
-		function addSnowControl() {
+		function addSnow() {
 			if ( ! root.hasAttribute( 'data-snow' ) || 'function' !== typeof map.setSnow ) {
 				return;
 			}
 
-			const container = element( 'div', 'mapboxgl-ctrl mapboxgl-ctrl-group' );
-			const button = element( 'button', 'ltt-map__snow-toggle' );
-			const icon = element( 'span', 'mapboxgl-ctrl-icon' );
-			let playing = false;
-
-			function setPlaying( on ) {
-				const label = on ? strings.pauseSnow || 'Pause snow' : strings.playSnow || 'Play snow';
-
-				playing = on;
-				map.setSnow( on ? SNOW : null );
-				button.classList.toggle( 'is-paused', ! on );
-				button.setAttribute( 'aria-label', label );
-				button.title = label;
+			function updateSnow() {
+				if ( map ) {
+					map.setSnow( reducedMotion && reducedMotion.matches ? null : SNOW );
+				}
 			}
 
-			icon.setAttribute( 'aria-hidden', 'true' );
-			button.type = 'button';
-			button.append( icon );
-			button.addEventListener( 'click', function () {
-				setPlaying( ! playing );
-			} );
-			container.append( button );
-
-			map.addControl( {
-				onAdd: function () {
-					return container;
-				},
-				onRemove: function () {
-					container.remove();
-				},
-			}, 'top-right' );
-
-			setPlaying( ! ( reducedMotion && reducedMotion.matches ) );
+			updateSnow();
 
 			if ( reducedMotion && reducedMotion.addEventListener ) {
-				reducedMotion.addEventListener( 'change', function () {
-					if ( reducedMotion.matches ) {
-						setPlaying( false );
-					}
-				} );
+				reducedMotion.addEventListener( 'change', updateSnow );
 			}
+		}
+
+		/*
+		 * On phones, labels and icons start small and grow as the visitor zooms
+		 * in, at half the speed of the map. The stylesheet applies the scale.
+		 */
+		function updateZoomScale() {
+			const zoomedIn = map.getZoom() - map.getMinZoom();
+			const scale = smallScreen && smallScreen.matches ? Math.min( LABEL_MAX_SCALE, Math.max( 1, Math.pow( 2, zoomedIn * LABEL_ZOOM_GROWTH ) ) ) : 1;
+
+			canvas.style.setProperty( '--ltt-map-zoom-scale', scale.toFixed( 3 ) );
 		}
 
 		/*
@@ -625,9 +637,9 @@
 			contentBounds.extend( item.lngLat );
 		} );
 
-		// Room for the centered destination names and the corner controls.
+		// Room for the centered destination names and, on phones, the airport label.
 		function fitPadding() {
-			const side = canvas.clientWidth < 576 ? 80 : 96;
+			const side = canvas.clientWidth < 768 ? 56 : 72;
 
 			return { top: 56, bottom: 32, left: side, right: side };
 		}
@@ -650,6 +662,8 @@
 			if ( ! userMoved ) {
 				map.jumpTo( { center: camera.center, zoom: zoom, bearing: 0 } );
 			}
+
+			updateZoomScale();
 		}
 
 		try {
@@ -686,6 +700,7 @@
 		map.on( 'movestart', markUserMove );
 		map.on( 'zoomstart', markUserMove );
 		map.on( 'resize', fitContent );
+		map.on( 'zoom', updateZoomScale );
 
 		map.on( 'load', function () {
 			loaded = true;
@@ -695,7 +710,7 @@
 			createAttractions();
 			createDestinations();
 			addAreas();
-			addSnowControl();
+			addSnow();
 		} );
 
 		map.on( 'error', function ( event ) {

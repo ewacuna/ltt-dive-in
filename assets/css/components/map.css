@@ -1,14 +1,17 @@
 /*
- * Map block. Follows the client's map prototype (supplied 2026-10-16): gold
- * destination names with a dark popup, attraction icons with a name tooltip,
- * and white town and gateway labels. The frame height is provisional.
+ * Map block. Follows the client's map prototype (supplied 2026-10-16, updated
+ * 2026-12-22): gold destination names that open a centered card, attraction
+ * icons with a name tooltip, and white town and gateway labels. The frame
+ * height is provisional.
  *
- * Deliberate differences from the prototype: the snow effect has a play/pause
- * map control (WCAG 2.2.2), Gotham and Big Caslon replace
- * Montserrat, the popup uses primary shade #042742 instead of the off-palette
- * #002434, the CTA uses the shared dark-standard button, gateway labels are
- * 10px instead of 8px, and every control keeps a 44px target and a visible
- * focus indicator.
+ * Deliberate differences from the prototype: Gotham and Big Caslon replace
+ * Raleway, the card uses primary shade #042742 instead of the off-palette
+ * #002434, the CTA uses the shared dark-standard button, the smallest labels
+ * are larger, and controls keep larger targets and a visible focus indicator.
+ *
+ * Accepted exception: the snow effect has no visitor pause control, at the
+ * project owner's request (2026-12-22). WCAG 2.2.2 asks for one. Snow stays
+ * off for visitors who prefer reduced motion.
  */
 .ltt-map {
     background: #083959;
@@ -29,6 +32,7 @@
 .ltt-map__canvas {
     position: absolute;
     inset: 0;
+    font-family: "Gotham HTF", Arial, sans-serif;
 }
 
 .ltt-map__canvas .mapboxgl-canvas:focus-visible {
@@ -52,20 +56,6 @@
     outline-offset: -3px;
 }
 
-/* Snow play/pause, drawn like the native Mapbox control icons. */
-.ltt-map__snow-toggle .mapboxgl-ctrl-icon {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 29 29' fill='%23333'%3E%3Crect x='9.5' y='8.5' width='3.5' height='12' rx='1'/%3E%3Crect x='16' y='8.5' width='3.5' height='12' rx='1'/%3E%3C/svg%3E");
-}
-
-.ltt-map__snow-toggle.is-paused .mapboxgl-ctrl-icon {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 29 29' fill='%23333'%3E%3Cpath d='M11 8.4v12.2a.8.8 0 0 0 1.2.7l9.6-6.1a.8.8 0 0 0 0-1.4l-9.6-6.1a.8.8 0 0 0-1.2.7z'/%3E%3C/svg%3E");
-}
-
-/* Reset Mapbox marker text so labels use the theme typography. */
-.ltt-map .mapboxgl-marker {
-    font-family: "Gotham HTF", Arial, sans-serif;
-}
-
 /* Destinations: gold names that open a popup. */
 .ltt-map__destination {
     min-height: 2.75rem;
@@ -75,11 +65,12 @@
     background: none;
     color: #eeb040;
     font: inherit;
-    font-size: 1.25rem;
+    font-size: 0.75rem;
     font-weight: 700;
     line-height: 1.1;
+    text-align: center;
     text-transform: uppercase;
-    white-space: nowrap;
+    white-space: pre;
     cursor: pointer;
     touch-action: manipulation;
 }
@@ -99,8 +90,8 @@
     display: grid;
     width: 2.75rem;
     height: 2.75rem;
-    place-items: end center;
-    padding: 0 0 0.25rem;
+    place-items: center;
+    padding: 0;
     border: 0;
     border-radius: 0.25rem;
     background: none;
@@ -110,7 +101,9 @@
 
 .ltt-map__attraction-icon {
     grid-area: 1 / 1;
+    width: calc(var(--ltt-map-image-size) * var(--ltt-map-icon-scale, 1) * var(--ltt-map-zoom-scale, 1));
     max-width: none;
+    height: calc(var(--ltt-map-image-size) * var(--ltt-map-icon-scale, 1) * var(--ltt-map-zoom-scale, 1));
     object-fit: contain;
 }
 
@@ -140,7 +133,7 @@
 }
 
 .ltt-map__town {
-    font-size: 0.6875rem;
+    font-size: 0.625rem;
     white-space: nowrap;
 }
 
@@ -165,21 +158,37 @@
 }
 
 .ltt-map__shield {
+    width: calc(var(--ltt-map-image-size) * var(--ltt-map-shield-scale, 1) * var(--ltt-map-zoom-scale, 1));
     max-width: none;
+    height: calc(var(--ltt-map-image-size) * var(--ltt-map-shield-scale, 1) * var(--ltt-map-zoom-scale, 1));
     object-fit: contain;
     pointer-events: none;
     user-select: none;
 }
 
-/* Destination popup. */
+/*
+ * Destination card, centered in the map instead of pinned to its marker.
+ * Mapbox positions popups with an inline transform, hence the !important.
+ */
 .ltt-map .ltt-map__popup {
+    top: 50%;
+    left: 50%;
     z-index: 3;
+    width: min(25rem, calc(100% - 2.5rem));
     max-width: none;
+    transform: translate(-50%, -50%) !important;
+}
+
+.ltt-map .ltt-map__popup:has(.ltt-map__popup-body--image) {
+    width: min(43.75rem, calc(100% - 2.5rem));
+}
+
+.ltt-map__popup .mapboxgl-popup-tip {
+    display: none;
 }
 
 .ltt-map__popup .mapboxgl-popup-content {
-    width: min(21.875rem, calc(100vw - 2rem));
-    max-height: min(31.25rem, calc(100dvh - 3rem));
+    width: 100%;
     padding: 0;
     overflow: hidden;
     border-radius: 0.5rem;
@@ -188,56 +197,47 @@
     color: #ffffff;
 }
 
-.ltt-map__popup.mapboxgl-popup-anchor-bottom .mapboxgl-popup-tip,
-.ltt-map__popup.mapboxgl-popup-anchor-bottom-left .mapboxgl-popup-tip,
-.ltt-map__popup.mapboxgl-popup-anchor-bottom-right .mapboxgl-popup-tip {
-    border-top-color: #042742;
-}
-
-.ltt-map__popup.mapboxgl-popup-anchor-top .mapboxgl-popup-tip,
-.ltt-map__popup.mapboxgl-popup-anchor-top-left .mapboxgl-popup-tip,
-.ltt-map__popup.mapboxgl-popup-anchor-top-right .mapboxgl-popup-tip {
-    border-bottom-color: #042742;
-}
-
-.ltt-map__popup.mapboxgl-popup-anchor-left .mapboxgl-popup-tip {
-    border-right-color: #042742;
-}
-
-.ltt-map__popup.mapboxgl-popup-anchor-right .mapboxgl-popup-tip {
-    border-left-color: #042742;
-}
-
 .ltt-map__popup-body {
     position: relative;
+}
+
+/* The map frame is clamp(30rem, 100svh, 50rem) tall; leave 20px around the card. */
+.ltt-map__popup-layout {
     display: flex;
-    max-height: inherit;
-    flex-direction: column;
-    padding: 1.5rem;
+    scrollbar-color: #c7d1d8 transparent;
+    scrollbar-width: thin;
+    max-height: calc(clamp(30rem, 100svh, 50rem) - 2.5rem);
+}
+
+.ltt-map__popup-body--image .ltt-map__popup-layout {
+    height: min(37.5rem, calc(clamp(30rem, 100svh, 50rem) - 2.5rem));
 }
 
 .ltt-map__popup-image {
     display: block;
-    flex-shrink: 0;
-    width: calc(100% + 3rem);
+    flex: 0 0 60%;
+    width: 60%;
     max-width: none;
-    height: 11.25rem;
-    margin: -1.5rem -1.5rem 1.25rem;
+    height: 100%;
     object-fit: cover;
+}
+
+.ltt-map__popup-details {
+    display: flex;
+    min-width: 0;
+    flex: 1 1 0;
+    flex-direction: column;
+    padding: 1.875rem 1.5rem;
 }
 
 .ltt-map__popup-title {
     flex-shrink: 0;
-    margin: 0 0 0.625rem;
-    padding-right: 2.5rem;
+    margin: 0 0 0.75rem;
+    padding-right: 1.5rem;
     font-family: "Big Caslon", "Iowan Old Style", Baskerville, "Times New Roman", serif;
     font-size: 1.75rem;
     font-weight: 500;
     line-height: 1.15;
-}
-
-.ltt-map__popup-image + .ltt-map__popup-title {
-    padding-right: 0;
 }
 
 .ltt-map__popup-region {
@@ -250,16 +250,25 @@
 
 .ltt-map__popup-text {
     min-height: 0;
-    flex: 1 1 auto;
+    flex: 0 1 auto;
     margin: 0 0 1.25rem;
+    padding-right: 0.5rem;
     overflow-y: auto;
     overscroll-behavior: contain;
+    scrollbar-color: #c7d1d8 transparent;
+    scrollbar-width: thin;
     font-size: 0.875rem;
     line-height: 1.55;
 }
 
 .ltt-map__popup-text:last-child {
     margin-bottom: 0;
+}
+
+.ltt-map__popup-layout:focus-visible,
+.ltt-map__popup-text:focus-visible {
+    outline: 3px solid #eeb040;
+    outline-offset: -3px;
 }
 
 .ltt-map__popup-link {
@@ -443,34 +452,69 @@
     }
 }
 
-@media (max-width: 575.98px) {
-    /* Full-size names overlap and overflow a 375px map. */
+@media (max-width: 767.98px) {
+    /* map.js raises --ltt-map-zoom-scale from 1 as the visitor zooms in. */
+    .ltt-map {
+        --ltt-map-icon-scale: 0.6;
+        --ltt-map-shield-scale: 0.7;
+    }
+
     .ltt-map__destination {
-        font-size: 0.875rem;
+        min-height: 1.75rem;
+        padding: 0.125rem 0.25rem;
+        font-size: calc(0.5625rem * var(--ltt-map-zoom-scale, 1));
     }
 
-    .ltt-map__popup .mapboxgl-popup-content {
-        max-height: min(28.125rem, calc(100dvh - 3rem));
+    /* Smaller targets keep neighboring icons from covering each other. */
+    .ltt-map__attraction {
+        width: calc(1.5rem * var(--ltt-map-zoom-scale, 1));
+        min-height: 0;
+        height: calc(1.5rem * var(--ltt-map-zoom-scale, 1));
     }
 
-    .ltt-map__popup .mapboxgl-popup-tip {
-        display: none;
+    .ltt-map__town {
+        font-size: calc(0.5rem * var(--ltt-map-zoom-scale, 1));
     }
 
-    .ltt-map__popup-body {
-        padding: 1.25rem;
+    .ltt-map__gateway {
+        font-size: calc(0.4375rem * var(--ltt-map-zoom-scale, 1));
+    }
+
+    .ltt-map .ltt-map__popup,
+    .ltt-map .ltt-map__popup:has(.ltt-map__popup-body--image) {
+        width: min(26.25rem, calc(100% - 1.5rem));
+    }
+
+    /* The photo and text stack and scroll together; the close button stays put. */
+    .ltt-map__popup-body .ltt-map__popup-layout {
+        display: block;
+        height: auto;
+        max-height: calc(clamp(30rem, 100svh, 50rem) - 2rem);
+        overflow-y: auto;
+        overscroll-behavior: contain;
     }
 
     .ltt-map__popup-image {
-        width: calc(100% + 2.5rem);
-        height: 9.375rem;
-        margin: -1.25rem -1.25rem 1rem;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 7 / 10;
+    }
+
+    .ltt-map__popup-details {
+        padding: 1.25rem;
     }
 
     .ltt-map__popup-title {
         font-size: 1.375rem;
     }
 
+    .ltt-map__popup-text {
+        overflow: visible;
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 575.98px) {
     .ltt-map__fallback {
         width: calc(100% - 2rem);
     }

@@ -495,8 +495,6 @@ function ltt_dive_in_register_blocks() {
 			'opened'       => __( '%s details opened.', 'ltt-dive-in' ),
 			'close'        => __( 'Close destination details', 'ltt-dive-in' ),
 			'newTab'       => __( '(opens in a new tab)', 'ltt-dive-in' ),
-			'pauseSnow'    => __( 'Pause snow', 'ltt-dive-in' ),
-			'playSnow'     => __( 'Play snow', 'ltt-dive-in' ),
 		)
 	);
 
