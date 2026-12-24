@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 return array(
-	'updated'         => '2026-11-23',
+	'updated'         => '2026-12-24',
 	'title'           => __( 'Homepage Hero', 'ltt-dive-in' ),
 	'group'           => 'pages',
 	'order'           => 5,
@@ -18,12 +18,16 @@ return array(
 	'where'           => __( 'Editing the home page, in the "Homepage Hero" box below the content', 'ltt-dive-in' ),
 	'applies'         => __( 'The home page only.', 'ltt-dive-in' ),
 	'short'           => __( 'The full-screen video, title, and buttons at the top of the home page.', 'ltt-dive-in' ),
-	'summary'         => __( 'The big opening section of the home page: a background video (or photo), a title, a short description, up to two buttons, and a small link that scrolls down to the rest of the page.', 'ltt-dive-in' ),
+	'summary'         => __( 'The big opening section of the home page: a background video (or photo), a title, an optional subtitle, a short description, up to two buttons, and a small link that scrolls down to the rest of the page.', 'ltt-dive-in' ),
 	'fields'          => array(
 		array(
 			'label'       => __( 'Hero title', 'ltt-dive-in' ),
 			'required'    => true,
 			'description' => __( 'The main heading of the home page. Keep it short enough to fit on one line. Up to 40 characters.', 'ltt-dive-in' ),
+		),
+		array(
+			'label'       => __( 'Subtitle', 'ltt-dive-in' ),
+			'description' => __( 'Optional. A short line between the title and the description, like "Welcome to Lake Tahoe." Up to 60 characters.', 'ltt-dive-in' ),
 		),
 		array(
 			'label'       => __( 'Description', 'ltt-dive-in' ),

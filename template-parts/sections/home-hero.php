@@ -12,6 +12,7 @@ $poster_id       = absint( ltt_dive_in_get_home_hero_field( 'ltt_dive_in_home_he
 $video_url       = $video_id ? wp_get_attachment_url( $video_id ) : LTT_DIVE_IN_URI . '/assets/video/home-hero.mp4';
 $poster_url      = $poster_id ? wp_get_attachment_image_url( $poster_id, 'full' ) : '';
 $title           = ltt_dive_in_get_home_hero_field( 'ltt_dive_in_home_hero_title' );
+$subtitle        = ltt_dive_in_get_home_hero_field( 'ltt_dive_in_home_hero_subtitle' );
 $description     = ltt_dive_in_get_home_hero_field( 'ltt_dive_in_home_hero_description' );
 $primary_link    = ltt_dive_in_get_home_hero_field( 'ltt_dive_in_home_hero_primary_link', array() );
 $secondary_link  = ltt_dive_in_get_home_hero_field( 'ltt_dive_in_home_hero_secondary_link', array() );
@@ -77,6 +78,10 @@ $hero_links = array_filter(
 			<h1 id="home-hero-title" class="home-hero__title"><?php echo esc_html( $title ); ?></h1>
 			<span class="home-hero__glass home-hero__glass--light" aria-hidden="true"></span>
 		</div>
+
+		<?php if ( $subtitle ) : ?>
+			<p class="home-hero__subtitle"><?php echo esc_html( $subtitle ); ?></p>
+		<?php endif; ?>
 
 		<?php if ( $description ) : ?>
 			<p class="home-hero__description"><?php echo esc_html( $description ); ?></p>

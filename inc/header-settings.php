@@ -81,6 +81,14 @@ function ltt_dive_in_register_header_settings() {
 					'maxlength'     => 40,
 				),
 				array(
+					'key'          => 'field_ltt_dive_in_home_hero_subtitle',
+					'label'        => __( 'Subtitle', 'ltt-dive-in' ),
+					'name'         => 'ltt_dive_in_home_hero_subtitle',
+					'type'         => 'text',
+					'instructions' => __( 'Optional. A short line shown between the title and the description.', 'ltt-dive-in' ),
+					'maxlength'    => 60,
+				),
+				array(
 					'key'          => 'field_ltt_dive_in_home_hero_description',
 					'label'        => __( 'Description', 'ltt-dive-in' ),
 					'name'         => 'ltt_dive_in_home_hero_description',
