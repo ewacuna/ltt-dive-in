@@ -246,6 +246,15 @@
     background: #ffffff !important;
     box-shadow: 0 0.25rem 0.125rem rgba(0, 0, 0, 0.25) !important;
     color: #333333 !important;
+    font-size: 1rem !important;
+    font-weight: 500 !important;
+    line-height: 1.45 !important;
+}
+
+.site-footer__newsletter-form input[type="email"]::placeholder,
+.site-footer__newsletter-form input[type="text"]::placeholder {
+    font-size: inherit !important;
+    font-weight: inherit !important;
 }
 
 .site-footer__newsletter-form button,
