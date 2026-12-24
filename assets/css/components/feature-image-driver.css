@@ -436,6 +436,9 @@ a.feature-image-driver__card-link:is(:hover, :focus-visible)
 }
 
 .feature-image-driver__stacked-card .feature-image-driver__cta {
+    --ltt-button-hover-background: #ffffff;
+    --ltt-button-hover-border-color: #ffffff;
+    --ltt-button-hover-color: #073959;
     margin-top: 1rem;
     pointer-events: auto;
 }
@@ -879,8 +882,8 @@ a.feature-image-driver__card-link:is(:hover, :focus-visible)
         --ltt-button-background: rgba(0, 0, 0, 0.05);
         --ltt-button-border-color: rgba(255, 255, 255, 0.5);
         --ltt-button-color: #ffffff;
-        --ltt-button-hover-background: rgba(255, 255, 255, 0.6);
-        --ltt-button-hover-border-color: transparent;
+        --ltt-button-hover-background: #ffffff;
+        --ltt-button-hover-border-color: #ffffff;
         --ltt-button-hover-color: #073959;
         margin-top: 0.625rem;
     }
