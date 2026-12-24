@@ -153,6 +153,15 @@
     color: var(--header-accent);
 }
 
+.main-navigation__menu.has-open-submenu
+    > :where(.current-menu-item, .current-menu-ancestor):where(:not(.is-submenu-open))
+    > a:where(:not(:hover, :focus-visible)),
+.main-navigation__menu.has-open-submenu
+    > :where(.current-menu-item, .current-menu-ancestor):where(:not(.is-submenu-open))
+    > .main-navigation__submenu-toggle:where(:not(:hover, :focus-visible)) {
+    color: var(--header-text);
+}
+
 .main-navigation__indicator {
     display: none;
 }
