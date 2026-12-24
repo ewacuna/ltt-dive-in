@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 return array(
-	'updated'         => '2026-11-23',
+	'updated'         => '2026-12-24',
 	'title'           => __( 'Footer', 'ltt-dive-in' ),
 	'group'           => 'appearance',
 	'icon'            => 'table-row-after',
@@ -57,7 +57,7 @@ return array(
 			'description' => __( 'Logos tab. Partner logos, at least one in each column, in the order you want them. SVG files look sharpest. Each one needs alt text in the Media Library, usually just the partner\'s name.', 'ltt-dive-in' ),
 		),
 		array(
-			'label'       => __( 'Facebook, Instagram, X, LinkedIn, and YouTube URL', 'ltt-dive-in' ),
+			'label'       => __( 'Facebook, Instagram, X, LinkedIn, YouTube, and Pinterest URL', 'ltt-dive-in' ),
 			'description' => __( 'Social links tab. Paste the full address of each profile. Leave a field empty to hide that icon.', 'ltt-dive-in' ),
 		),
 	),
@@ -120,7 +120,7 @@ return array(
 			'check' => static function () {
 				$count = 0;
 
-				foreach ( array( 'facebook', 'instagram', 'x', 'linkedin', 'youtube' ) as $network ) {
+				foreach ( array( 'facebook', 'instagram', 'x', 'linkedin', 'youtube', 'pinterest' ) as $network ) {
 					if ( function_exists( 'get_field' ) && '' !== trim( (string) get_field( 'ltt_dive_in_footer_' . $network . '_url', 'option' ) ) ) {
 						++$count;
 					}

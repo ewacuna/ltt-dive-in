@@ -205,6 +205,13 @@ function ltt_dive_in_register_footer_settings() {
 					'type'        => 'url',
 					'placeholder' => 'https://www.youtube.com/',
 				),
+				array(
+					'key'         => 'field_ltt_dive_in_footer_pinterest_url',
+					'label'       => __( 'Pinterest URL', 'ltt-dive-in' ),
+					'name'        => 'ltt_dive_in_footer_pinterest_url',
+					'type'        => 'url',
+					'placeholder' => 'https://www.pinterest.com/',
+				),
 			),
 			'location' => array(
 				array(
@@ -299,6 +306,7 @@ function ltt_dive_in_get_footer_social_links() {
 		'x'         => __( 'X', 'ltt-dive-in' ),
 		'linkedin'  => __( 'LinkedIn', 'ltt-dive-in' ),
 		'youtube'   => __( 'YouTube', 'ltt-dive-in' ),
+		'pinterest' => __( 'Pinterest', 'ltt-dive-in' ),
 	);
 	$links    = array();
 
