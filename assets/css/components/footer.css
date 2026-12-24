@@ -19,9 +19,10 @@
 
 .site-footer__content {
     display: grid;
-    grid-template-columns: 30.5rem 22.0625rem minmax(11.25rem, 1fr);
+    grid-template-columns: minmax(18rem, 25rem) 22.0625rem max-content;
     column-gap: 2rem;
     align-items: start;
+    justify-content: space-between;
     width: 100%;
     padding: 1.5rem 3rem;
 }
@@ -401,7 +402,6 @@
 
 .site-footer__navigation {
     padding-top: 0.0625rem;
-    padding-left: 2.3125rem;
 }
 
 .site-footer__faq-link {
@@ -468,16 +468,11 @@
 
 @media (max-width: 1399.98px) {
     .site-footer__content {
-        grid-template-columns: minmax(23rem, 1fr) 22.0625rem minmax(13rem, 1fr);
         padding-inline: 2rem;
     }
 
     .site-footer__newsletter {
         width: min(100%, 25rem);
-    }
-
-    .site-footer__navigation {
-        padding-left: 0;
     }
 }
 
@@ -487,7 +482,7 @@
     }
 
     .site-footer__content {
-        grid-template-columns: minmax(18rem, 1fr) 20.0625rem minmax(12rem, 1fr);
+        grid-template-columns: minmax(16rem, 25rem) 20.0625rem max-content;
         column-gap: 2rem;
         padding-inline: 1.5rem;
     }
