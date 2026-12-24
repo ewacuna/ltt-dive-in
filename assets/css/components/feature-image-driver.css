@@ -287,7 +287,7 @@ a.feature-image-driver__card-link:is(:hover, :focus-visible)
 }
 
 .feature-image-driver--stacked {
-    padding: 3.125rem 4rem 7rem;
+    padding: 3.125rem 4rem;
     background: #ffffff;
     color: #073959;
 }
