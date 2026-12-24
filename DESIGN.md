@@ -280,6 +280,8 @@ Typography verified against the Page Drivers board (`1:10721`) on 2026-10-09:
 
 The active filter uses weight `700` in the theme so its selected state is not conveyed by color alone; Figma uses Gotham Medium `500`.
 
+Card rows align across cards (client feedback, 2026-12-24): in the two-, three-, four- and five-up grids and the homepage Activities block, each row of cards shares title, excerpt and button tracks through CSS subgrid, so titles end, excerpts start and buttons sit at the same height whatever the copy length, while the group stays vertically centered on the image. Shorter titles align to the bottom of the title track. A card's `::before` carries its minimum height because a subgrid does not size tracks from its own `min-height`. Flexible spacer tracks are shared by the whole grid, so a row with taller copy can be slightly taller than the minimum. The five-up featured card, carousels and single-column layouts (Page Drivers below `768px`, Activities below `576px`) keep their own layout.
+
 Page Driver carousel arrows use the shared glass control. On hover, the circular control uses a 50% Peak Gold (`#EEB040`) fill with a 4px backdrop blur; its gold border and white arrow remain visible. Keyboard focus uses the same glass fill and a white focus outline.
 
 On mobile, Monthly and Six-plus carousels place the arrows in the lower part of the card: `20px` above its bottom edge, with the previous control `2px` from the viewport's left edge and the next control `15px` from its right edge, matching the Mobile Monthly reference (`1:11029`).
