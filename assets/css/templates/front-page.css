@@ -93,6 +93,10 @@
 	-webkit-text-stroke-width: 1px;
 }
 
+.home-hero__title::first-letter {
+	margin-right: -0.03em;
+}
+
 /* Glass title layers. home-hero-glass.js draws the rendered title into masks:
  * the refraction layer bends a copy of the current video frame through the
  * letters, and the light layer paints a specular rim on the letter bevels.
