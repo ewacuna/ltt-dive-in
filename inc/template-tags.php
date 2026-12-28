@@ -28,6 +28,38 @@ function ltt_dive_in_get_page_card_description( $page_id ) {
 }
 
 /**
+ * Get the title a page shows on cards: its card title, or the page title.
+ *
+ * @param int $page_id Page ID.
+ * @return string
+ */
+function ltt_dive_in_get_page_card_title( $page_id ) {
+	$page_id = absint( $page_id );
+	$title   = $page_id && 'page' === get_post_type( $page_id ) && function_exists( 'get_field' ) ? get_field( 'ltt_dive_in_page_card_title', $page_id, false ) : '';
+	$title   = is_string( $title ) ? trim( wp_strip_all_tags( $title ) ) : '';
+
+	return '' !== $title ? $title : get_the_title( $page_id );
+}
+
+/**
+ * Get the button label a page sets for its cards.
+ *
+ * @param int $page_id Page ID.
+ * @return string Empty when the page has none, so the block's label applies.
+ */
+function ltt_dive_in_get_page_card_button( $page_id ) {
+	$page_id = absint( $page_id );
+
+	if ( ! $page_id || 'page' !== get_post_type( $page_id ) || ! function_exists( 'get_field' ) ) {
+		return '';
+	}
+
+	$label = get_field( 'ltt_dive_in_page_card_button', $page_id, false );
+
+	return is_string( $label ) ? trim( wp_strip_all_tags( $label ) ) : '';
+}
+
+/**
  * Print the published date.
  */
 function ltt_dive_in_posted_on() {

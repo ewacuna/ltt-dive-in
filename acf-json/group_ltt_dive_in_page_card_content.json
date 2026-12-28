@@ -3,6 +3,15 @@
   "title": "Card content",
   "fields": [
     {
+      "key": "field_ltt_dive_in_page_card_title",
+      "label": "Title",
+      "name": "ltt_dive_in_page_card_title",
+      "type": "text",
+      "instructions": "Optional. Shown on cards instead of the page title, for example Live Cams. Leave empty to use the page title.",
+      "required": 0,
+      "maxlength": 60
+    },
+    {
       "key": "field_ltt_dive_in_page_card_description",
       "label": "Description",
       "name": "ltt_dive_in_page_card_description",
@@ -10,6 +19,15 @@
       "required": 0,
       "rows": 3,
       "new_lines": ""
+    },
+    {
+      "key": "field_ltt_dive_in_page_card_button",
+      "label": "Button label",
+      "name": "ltt_dive_in_page_card_button",
+      "type": "text",
+      "instructions": "Optional. The button on cards for this page, for example See Live Views. Leave empty to use the label set in the block.",
+      "required": 0,
+      "maxlength": 30
     }
   ],
   "location": [[{"param": "post_type", "operator": "==", "value": "page"}]],
@@ -18,5 +36,6 @@
   "label_placement": "top",
   "instruction_placement": "label",
   "active": true,
-  "show_in_rest": 0
+  "show_in_rest": 0,
+  "modified": 1798490089
 }

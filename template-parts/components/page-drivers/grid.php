@@ -208,6 +208,7 @@ if ( $is_monthly ) {
 				<?php
 				$tile_id     = isset( $tile['id'] ) ? absint( $tile['id'] ) : 0;
 				$tile_title  = isset( $tile['title'] ) && is_string( $tile['title'] ) ? $tile['title'] : '';
+				$tile_button = isset( $tile['button'] ) && is_string( $tile['button'] ) && '' !== trim( $tile['button'] ) ? trim( $tile['button'] ) : $button_text;
 				$image_id    = isset( $tile['image'] ) ? absint( $tile['image'] ) : 0;
 				$terms       = isset( $tile['terms'] ) && is_array( $tile['terms'] ) ? array_map( 'absint', $tile['terms'] ) : array();
 				$month_terms = $is_monthly ? array_values( array_intersect( array_keys( $month_options ), $terms ) ) : array();
@@ -225,7 +226,7 @@ if ( $is_monthly ) {
 				<article<?php echo $tile_anchor ? ' id="' . esc_attr( $tile_anchor ) . '"' : ''; ?><?php echo $tile_hidden ? ' hidden' : ''; ?> class="page-drivers__card<?php echo $tile_featured ? ' page-drivers__card--featured' : ''; ?><?php echo $is_carousel ? ' swiper-slide' : ''; ?>" data-page-driver-card data-page-driver-terms="<?php echo esc_attr( implode( ' ', $terms ) ); ?>"<?php echo $is_monthly ? ' data-page-driver-month-terms="' . esc_attr( implode( ' ', $month_terms ) ) . '"' : ''; ?>>
 					<a class="page-drivers__card-link" href="<?php echo esc_url( get_permalink( $tile_id ) ); ?>" aria-label="<?php
 						/* translators: 1: card button text, 2: destination page title. */
-						echo esc_attr( sprintf( __( '%1$s %2$s', 'ltt-dive-in' ), $button_text, $tile_title ) );
+						echo esc_attr( sprintf( __( '%1$s %2$s', 'ltt-dive-in' ), $tile_button, $tile_title ) );
 					?>">
 						<span class="page-drivers__media" aria-hidden="true">
 							<?php echo wp_get_attachment_image( $image_id, 'large', false, array( 'alt' => '', 'loading' => 'lazy' ) ); ?>
@@ -235,7 +236,7 @@ if ( $is_monthly ) {
 							<?php if ( $show_excerpt && ! empty( $tile['excerpt'] ) ) : ?>
 								<span class="page-drivers__card-excerpt"><?php echo esc_html( wp_trim_words( wp_strip_all_tags( $tile['excerpt'] ), 22 ) ); ?></span>
 							<?php endif; ?>
-							<span class="page-drivers__card-cta ltt-button ltt-button--glass" aria-hidden="true"><?php echo esc_html( $button_text ); ?></span>
+							<span class="page-drivers__card-cta ltt-button ltt-button--glass" aria-hidden="true"><?php echo esc_html( $tile_button ); ?></span>
 						</span>
 					</a>
 				</article>

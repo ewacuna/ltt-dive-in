@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 return array(
-	'updated'         => '2026-11-23',
+	'updated'         => '2026-12-28',
 	'summary'         => __( 'A section with a heading and intro on top and four photo cards underneath. Each card points to a page or a blog post you pick, and it fills itself in with that page\'s photo and title, so you never type the card content twice.', 'ltt-dive-in' ),
 	'where'           => __( 'Pages and blog posts.', 'ltt-dive-in' ),
 	'steps'           => array(
@@ -49,9 +49,9 @@ return array(
 		),
 	),
 	'tips'            => array(
-		__( 'The card shows the page title, so a clear title on the page itself gives you a clear card.', 'ltt-dive-in' ),
+		__( 'The card shows the page title, so a clear title on the page itself gives you a clear card. A page can show a different title on cards with the <strong>Title</strong> field in its Card content box.', 'ltt-dive-in' ),
 		__( 'For pages, the short text on the card comes from the <strong>Card content</strong> box on that page (the Description field). For blog posts it comes from the post excerpt. If they are empty, the card shows only the title.', 'ltt-dive-in' ),
-		__( 'Every card gets an "Explore" button that opens the page. You do not need to add a link.', 'ltt-dive-in' ),
+		__( 'Every card gets an "Explore" button that opens the page, unless the page sets its own <strong>Button label</strong> in its Card content box. You do not need to add a link.', 'ltt-dive-in' ),
 		__( 'The photo is the page\'s featured image. If a photo looks badly cropped on the card, choose a different featured image on that page.', 'ltt-dive-in' ),
 	),
 	'troubleshooting' => array(

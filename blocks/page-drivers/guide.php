@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 return array(
-	'updated'         => '2026-12-15',
+	'updated'         => '2026-12-28',
 	'summary'         => __( 'A grid of photo cards that link to other pages on the site. You only pick the pages: each card fills itself in with the page\'s featured image, title, and short description. You can add filter buttons so visitors can narrow the cards down, for example by activity or by area.', 'ltt-dive-in' ),
 	'where'           => __( 'Pages and blog posts. It is the main building block of hub pages.', 'ltt-dive-in' ),
 	'steps'           => array(
@@ -50,7 +50,7 @@ return array(
 		),
 		array(
 			'label'       => __( 'Button text', 'ltt-dive-in' ),
-			'description' => __( 'The button label on every card. If you leave it empty, the cards say "Explore".', 'ltt-dive-in' ),
+			'description' => __( 'The button label on every card. If you leave it empty, the cards say "Explore". A page that sets its own <strong>Button label</strong> in its Card content box keeps that label instead.', 'ltt-dive-in' ),
 		),
 		array(
 			'label'       => __( 'Show page descriptions', 'ltt-dive-in' ),
@@ -123,6 +123,7 @@ return array(
 		),
 	),
 	'tips'            => array(
+		__( 'Cards use the page\'s <strong>Card content</strong> box: its title (if set, instead of the page title), description, and button label. Edit them on the page, not in the block.', 'ltt-dive-in' ),
 		__( 'The card text comes from the page itself. The photo is the featured image, and the description is the <strong>Card content</strong> box on that page. To change a card, edit the page.', 'ltt-dive-in' ),
 		__( 'Write the Card content description once and it is used everywhere that page shows up as a card.', 'ltt-dive-in' ),
 		__( 'For filters to work, the pages need to be classified. Open each page and check the right options in its <strong>Classification</strong> box.', 'ltt-dive-in' ),

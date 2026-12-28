@@ -93,12 +93,12 @@ return array(
 				),
 				array(
 					'label'       => __( 'Card content', 'ltt-dive-in' ),
-					'description' => __( 'Set for each card. <strong>Custom card</strong> uses the image, title, copy, and button you enter. <strong>Current season page</strong> and <strong>Current month page</strong> show the When to Visit page for today\'s season or month, with that page\'s title, featured image, card description, and an "Explore [page]" button. They change on their own: Winter is December to March, Spring is April and May, Summer is June to August, and Fall is September to November.', 'ltt-dive-in' ),
+					'description' => __( 'Set for each card. <strong>Custom card</strong> uses the image, title, copy, and button you enter. <strong>Current season page</strong> and <strong>Current month page</strong> show the When to Visit page for today\'s season or month, with that page\'s featured image and the title, description, and button label from its Card content box. Without a card title it uses the page title, and without a button label the button says "Explore [page]". They change on their own: Winter is December to March, Spring is April and May, Summer is June to August, and Fall is September to November.', 'ltt-dive-in' ),
 				),
 			),
 			'notes'       => array(
 				__( 'The card photos are treated as decoration and darkened so the white text stays readable, so pick photos that still look good a bit darker.', 'ltt-dive-in' ),
-				__( 'Season and month cards find their page through its <strong>When</strong> category in the Classification box, such as Winter or December. To change what one of these cards says or shows, edit that page: its title, featured image, and card description.', 'ltt-dive-in' ),
+				__( 'Season and month cards find their page through its <strong>When</strong> category in the Classification box, such as Winter or December. To change what one of these cards says or shows, edit that page: its featured image and its Card content box.', 'ltt-dive-in' ),
 			),
 		),
 		'content_trail' => array(

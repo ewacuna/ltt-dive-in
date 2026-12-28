@@ -130,7 +130,8 @@ function ltt_dive_in_end_page_cluster_dynamic_card( $source ) {
 		return null;
 	}
 
-	$title = get_the_title( $page );
+	$title  = ltt_dive_in_get_page_card_title( $page->ID );
+	$button = ltt_dive_in_get_page_card_button( $page->ID );
 
 	return array(
 		'image' => get_post_thumbnail_id( $page ),
@@ -138,7 +139,7 @@ function ltt_dive_in_end_page_cluster_dynamic_card( $source ) {
 		'copy'  => ltt_dive_in_get_page_card_description( $page->ID ),
 		'cta'   => array(
 			/* translators: %s: season or month page title, such as Winter or December. */
-			'title'  => sprintf( __( 'Explore %s', 'ltt-dive-in' ), wp_strip_all_tags( $title ) ),
+			'title'  => '' !== $button ? $button : sprintf( __( 'Explore %s', 'ltt-dive-in' ), wp_strip_all_tags( $title ) ),
 			'url'    => get_permalink( $page ),
 			'target' => '',
 		),

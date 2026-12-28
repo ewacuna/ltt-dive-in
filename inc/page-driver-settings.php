@@ -261,7 +261,7 @@ function ltt_dive_in_register_page_driver_settings() {
 					'label'        => __( 'Button text', 'ltt-dive-in' ),
 					'name'         => 'ltt_dive_in_page_driver_button_text',
 					'type'         => 'text',
-					'instructions' => __( 'Used on every card.', 'ltt-dive-in' ),
+					'instructions' => __( 'Used on every card, except pages that set their own button label in their Card content box.', 'ltt-dive-in' ),
 					'placeholder'  => __( 'Explore', 'ltt-dive-in' ),
 				),
 				array(
