@@ -335,6 +335,75 @@ function ltt_dive_in_prepare_accordion_topics( $rows ) {
 }
 
 /**
+ * Prepare sections for the content accordion variant.
+ *
+ * @param mixed $rows Raw ACF content sections repeater value.
+ * @return array[]
+ */
+function ltt_dive_in_prepare_content_accordion_items( $rows ) {
+	$sections = array();
+
+	if ( ! is_array( $rows ) ) {
+		return $sections;
+	}
+
+	foreach ( array_slice( $rows, 0, 6 ) as $row ) {
+		$label = isset( $row['label'] ) && is_string( $row['label'] ) ? trim( $row['label'] ) : '';
+		$title = isset( $row['title'] ) && is_string( $row['title'] ) ? trim( $row['title'] ) : '';
+
+		if ( ! $label || ! $title ) {
+			continue;
+		}
+
+		$type  = isset( $row['content_type'] ) && in_array( $row['content_type'], array( 'icons', 'stats', 'none' ), true ) ? $row['content_type'] : 'icons';
+		$icons = array();
+		$stats = array();
+
+		if ( 'icons' === $type && ! empty( $row['icons'] ) && is_array( $row['icons'] ) ) {
+			foreach ( array_slice( $row['icons'], 0, 3 ) as $icon ) {
+				$icon_id    = isset( $icon['icon'] ) ? absint( $icon['icon'] ) : 0;
+				$icon_title = isset( $icon['title'] ) && is_string( $icon['title'] ) ? trim( $icon['title'] ) : '';
+				$icon_copy  = isset( $icon['copy'] ) && is_string( $icon['copy'] ) ? trim( $icon['copy'] ) : '';
+
+				if ( ! $icon_title || ! $icon_copy ) {
+					continue;
+				}
+
+				$icons[] = array(
+					'url'   => $icon_id && 'image/svg+xml' === get_post_mime_type( $icon_id ) ? wp_get_attachment_url( $icon_id ) : '',
+					'title' => $icon_title,
+					'copy'  => $icon_copy,
+				);
+			}
+		} elseif ( 'stats' === $type && ! empty( $row['stats'] ) && is_array( $row['stats'] ) ) {
+			foreach ( array_slice( $row['stats'], 0, 3 ) as $stat ) {
+				$number = isset( $stat['number'] ) && is_string( $stat['number'] ) ? trim( $stat['number'] ) : '';
+				$text   = isset( $stat['label'] ) && is_string( $stat['label'] ) ? trim( $stat['label'] ) : '';
+
+				if ( '' !== $number && $text ) {
+					$stats[] = array(
+						'number' => $number,
+						'label'  => $text,
+					);
+				}
+			}
+		}
+
+		$sections[] = array(
+			'label' => $label,
+			'color' => isset( $row['label_color'] ) && 'navy' === $row['label_color'] ? 'navy' : 'teal',
+			'title' => $title,
+			'text'  => isset( $row['text'] ) && is_string( $row['text'] ) ? trim( $row['text'] ) : '',
+			'cta'   => isset( $row['cta'] ) && is_array( $row['cta'] ) ? $row['cta'] : array(),
+			'icons' => $icons,
+			'stats' => $stats,
+		);
+	}
+
+	return $sections;
+}
+
+/**
  * Format an event's date and time for display.
  *
  * Dates are shown in the event's own timezone, which Seeker supplies.

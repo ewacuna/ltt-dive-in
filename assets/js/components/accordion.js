@@ -16,7 +16,7 @@
 
 	const setExpanded = function ( trigger, expanded ) {
 		const panel = getPanel( trigger );
-		const item = trigger.closest( '.global-accordion__item' );
+		const item = trigger.closest( '[data-accordion-item], .global-accordion__item' );
 		const accordion = trigger.closest( '[data-accordion]' );
 
 		if ( ! panel ) {

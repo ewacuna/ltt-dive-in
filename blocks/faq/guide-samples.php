@@ -44,6 +44,57 @@ return array(
 		'ltt_dive_in_home_faq_cta'         => ltt_dive_in_block_guide_link( __( 'Contact us', 'ltt-dive-in' ) ),
 		'ltt_dive_in_home_faq_items'       => array_slice( $questions, 0, 3 ),
 	),
+	'content'      => array(
+		'ltt_dive_in_home_faq_variant'       => 'content',
+		'ltt_dive_in_home_faq_content_items' => array(
+			array(
+				'label'        => __( 'Lake Clarity', 'ltt-dive-in' ),
+				'label_color'  => 'teal',
+				'title'        => __( 'Keep the water clear', 'ltt-dive-in' ),
+				'text'         => __( 'A few simple habits help protect one of the clearest lakes in the world.', 'ltt-dive-in' ),
+				'cta'          => ltt_dive_in_block_guide_link( __( 'Learn more', 'ltt-dive-in' ) ),
+				'content_type' => 'icons',
+				'icons'        => array(
+					array(
+						'icon'  => ltt_dive_in_block_guide_icon( 0 ),
+						'title' => __( 'Clean your gear', 'ltt-dive-in' ),
+						'copy'  => __( 'Clean, drain and dry boats and paddleboards before you launch.', 'ltt-dive-in' ),
+					),
+					array(
+						'icon'  => ltt_dive_in_block_guide_icon( 1 ),
+						'title' => __( 'Stay on the trail', 'ltt-dive-in' ),
+						'copy'  => __( 'Marked trails keep soil out of the water.', 'ltt-dive-in' ),
+					),
+					array(
+						'icon'  => ltt_dive_in_block_guide_icon( 2 ),
+						'title' => __( 'Pack it out', 'ltt-dive-in' ),
+						'copy'  => __( 'Take your trash with you and use the bins.', 'ltt-dive-in' ),
+					),
+				),
+			),
+			array(
+				'label'        => __( 'By the Numbers', 'ltt-dive-in' ),
+				'label_color'  => 'navy',
+				'title'        => __( 'A lake like no other', 'ltt-dive-in' ),
+				'text'         => __( 'Lake Tahoe is deep, high and remarkably clear.', 'ltt-dive-in' ),
+				'content_type' => 'stats',
+				'stats'        => array(
+					array(
+						'number' => '72',
+						'label'  => __( 'miles of shoreline', 'ltt-dive-in' ),
+					),
+					array(
+						'number' => '6,225',
+						'label'  => __( 'feet above sea level', 'ltt-dive-in' ),
+					),
+					array(
+						'number' => '1,645',
+						'label'  => __( 'feet at its deepest', 'ltt-dive-in' ),
+					),
+				),
+			),
+		),
+	),
 	'toggle'       => array(
 		'ltt_dive_in_home_faq_variant'       => 'toggle',
 		'ltt_dive_in_home_faq_heading'       => __( 'Frequently asked questions', 'ltt-dive-in' ),

@@ -12,7 +12,8 @@
             "choices": {
                 "global": "Global Accordion",
                 "toggle": "Toggle Accordion",
-                "side_by_side": "Side by Side Accordion"
+                "side_by_side": "Side by Side Accordion",
+                "content": "Content Accordion"
             },
             "default_value": "",
             "allow_null": 1,
@@ -30,7 +31,16 @@
             "instructions": "Enter a heading for the FAQ section.",
             "required": 1,
             "default_value": "",
-            "maxlength": 90
+            "maxlength": 90,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_ltt_dive_in_home_faq_variant",
+                        "operator": "!=",
+                        "value": "content"
+                    }
+                ]
+            ]
         },
         {
             "key": "field_ltt_dive_in_home_faq_description",
@@ -42,7 +52,16 @@
             "default_value": "",
             "maxlength": 240,
             "rows": 3,
-            "new_lines": ""
+            "new_lines": "",
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_ltt_dive_in_home_faq_variant",
+                        "operator": "!=",
+                        "value": "content"
+                    }
+                ]
+            ]
         },
         {
             "key": "field_ltt_dive_in_home_faq_cta",
@@ -51,7 +70,16 @@
             "type": "link",
             "instructions": "Optional. Enter a descriptive label and choose a destination.",
             "required": 0,
-            "return_format": "array"
+            "return_format": "array",
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_ltt_dive_in_home_faq_variant",
+                        "operator": "!=",
+                        "value": "content"
+                    }
+                ]
+            ]
         },
         {
             "key": "field_ltt_dive_in_home_faq_items",
@@ -210,6 +238,209 @@
                     ]
                 }
             ]
+        },
+        {
+            "key": "field_ltt_dive_in_home_faq_content_items",
+            "label": "Content sections",
+            "name": "ltt_dive_in_home_faq_content_items",
+            "type": "repeater",
+            "instructions": "Add 1 to 6 sections. Each one opens and closes on its own. The first section is open when the page loads.",
+            "required": 1,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_ltt_dive_in_home_faq_variant",
+                        "operator": "==",
+                        "value": "content"
+                    }
+                ]
+            ],
+            "layout": "block",
+            "min": 1,
+            "max": 6,
+            "collapsed": "field_ltt_dive_in_home_faq_content_label",
+            "button_label": "Add section",
+            "sub_fields": [
+                {
+                    "key": "field_ltt_dive_in_home_faq_content_label",
+                    "label": "Label",
+                    "name": "label",
+                    "type": "text",
+                    "instructions": "The short colored line visitors click to open the section, like \"Lake Clarity\".",
+                    "required": 1,
+                    "maxlength": 40,
+                    "parent_repeater": "field_ltt_dive_in_home_faq_content_items"
+                },
+                {
+                    "key": "field_ltt_dive_in_home_faq_content_label_color",
+                    "label": "Label color",
+                    "name": "label_color",
+                    "type": "select",
+                    "instructions": "Teal or navy. Both stay readable on the white background.",
+                    "required": 0,
+                    "choices": {
+                        "teal": "Teal",
+                        "navy": "Navy"
+                    },
+                    "default_value": "teal",
+                    "allow_null": 0,
+                    "multiple": 0,
+                    "ui": 0,
+                    "return_format": "value",
+                    "parent_repeater": "field_ltt_dive_in_home_faq_content_items"
+                },
+                {
+                    "key": "field_ltt_dive_in_home_faq_content_title",
+                    "label": "Title",
+                    "name": "title",
+                    "type": "text",
+                    "instructions": "The large title inside the open section.",
+                    "required": 1,
+                    "maxlength": 90,
+                    "parent_repeater": "field_ltt_dive_in_home_faq_content_items"
+                },
+                {
+                    "key": "field_ltt_dive_in_home_faq_content_text",
+                    "label": "Text",
+                    "name": "text",
+                    "type": "textarea",
+                    "instructions": "Optional. One or two sentences next to the title.",
+                    "required": 0,
+                    "maxlength": 300,
+                    "rows": 3,
+                    "new_lines": "",
+                    "parent_repeater": "field_ltt_dive_in_home_faq_content_items"
+                },
+                {
+                    "key": "field_ltt_dive_in_home_faq_content_cta",
+                    "label": "Button",
+                    "name": "cta",
+                    "type": "link",
+                    "instructions": "Optional. Enter a descriptive label and choose a destination.",
+                    "required": 0,
+                    "return_format": "array",
+                    "parent_repeater": "field_ltt_dive_in_home_faq_content_items"
+                },
+                {
+                    "key": "field_ltt_dive_in_home_faq_content_type",
+                    "label": "Below the text",
+                    "name": "content_type",
+                    "type": "select",
+                    "instructions": "Show a row of icons, a row of numbers, or nothing.",
+                    "required": 0,
+                    "choices": {
+                        "icons": "Icons",
+                        "stats": "Numbers",
+                        "none": "Nothing"
+                    },
+                    "default_value": "icons",
+                    "allow_null": 0,
+                    "multiple": 0,
+                    "ui": 0,
+                    "return_format": "value",
+                    "parent_repeater": "field_ltt_dive_in_home_faq_content_items"
+                },
+                {
+                    "key": "field_ltt_dive_in_home_faq_content_icons",
+                    "label": "Icons",
+                    "name": "icons",
+                    "type": "repeater",
+                    "instructions": "Add up to 3. Each needs an SVG icon from the Media Library, a title, and short copy.",
+                    "required": 0,
+                    "conditional_logic": [
+                        [
+                            {
+                                "field": "field_ltt_dive_in_home_faq_content_type",
+                                "operator": "==",
+                                "value": "icons"
+                            }
+                        ]
+                    ],
+                    "layout": "block",
+                    "min": 0,
+                    "max": 3,
+                    "button_label": "Add icon",
+                    "parent_repeater": "field_ltt_dive_in_home_faq_content_items",
+                    "sub_fields": [
+                        {
+                            "key": "field_ltt_dive_in_home_faq_content_icon",
+                            "label": "Icon",
+                            "name": "icon",
+                            "type": "image",
+                            "instructions": "An SVG file from the Media Library.",
+                            "required": 1,
+                            "return_format": "id",
+                            "library": "all",
+                            "mime_types": "svg",
+                            "preview_size": "thumbnail",
+                            "parent_repeater": "field_ltt_dive_in_home_faq_content_icons"
+                        },
+                        {
+                            "key": "field_ltt_dive_in_home_faq_content_icon_title",
+                            "label": "Title",
+                            "name": "title",
+                            "type": "text",
+                            "required": 1,
+                            "maxlength": 60,
+                            "parent_repeater": "field_ltt_dive_in_home_faq_content_icons"
+                        },
+                        {
+                            "key": "field_ltt_dive_in_home_faq_content_icon_copy",
+                            "label": "Short copy",
+                            "name": "copy",
+                            "type": "textarea",
+                            "required": 1,
+                            "maxlength": 200,
+                            "rows": 2,
+                            "new_lines": "",
+                            "parent_repeater": "field_ltt_dive_in_home_faq_content_icons"
+                        }
+                    ]
+                },
+                {
+                    "key": "field_ltt_dive_in_home_faq_content_stats",
+                    "label": "Numbers",
+                    "name": "stats",
+                    "type": "repeater",
+                    "instructions": "Add up to 3. Each has a number and a short label.",
+                    "required": 0,
+                    "conditional_logic": [
+                        [
+                            {
+                                "field": "field_ltt_dive_in_home_faq_content_type",
+                                "operator": "==",
+                                "value": "stats"
+                            }
+                        ]
+                    ],
+                    "layout": "table",
+                    "min": 0,
+                    "max": 3,
+                    "button_label": "Add number",
+                    "parent_repeater": "field_ltt_dive_in_home_faq_content_items",
+                    "sub_fields": [
+                        {
+                            "key": "field_ltt_dive_in_home_faq_content_stat_number",
+                            "label": "Number",
+                            "name": "number",
+                            "type": "text",
+                            "instructions": "Like 72 or 6,225.",
+                            "required": 1,
+                            "maxlength": 12,
+                            "parent_repeater": "field_ltt_dive_in_home_faq_content_stats"
+                        },
+                        {
+                            "key": "field_ltt_dive_in_home_faq_content_stat_label",
+                            "label": "Label",
+                            "name": "label",
+                            "type": "text",
+                            "required": 1,
+                            "maxlength": 60,
+                            "parent_repeater": "field_ltt_dive_in_home_faq_content_stats"
+                        }
+                    ]
+                }
+            ]
         }
     ],
     "location": [
@@ -229,5 +460,5 @@
     "active": true,
     "description": "Questions, answers, and layout options for the FAQ block.",
     "show_in_rest": 0,
-    "modified": 1795183890
+    "modified": 1798492991
 }

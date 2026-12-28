@@ -414,7 +414,320 @@
 	}
 }
 
+/* Content accordion: Figma "Content Accordion Desktop" (dev-access file, node 2145:14797). */
+.content-accordion {
+	padding: 7rem 4rem;
+	background: #ffffff;
+	color: #073959;
+}
+
+.content-accordion__list {
+	max-width: 80rem;
+	margin-inline: auto;
+	border-bottom: 1px solid #85a2b2;
+}
+
+.content-accordion__item {
+	border-top: 1px solid #85a2b2;
+}
+
+.content-accordion__heading {
+	margin: 0;
+	font-family: inherit;
+	font-size: inherit;
+	font-weight: inherit;
+	line-height: inherit;
+}
+
+.content-accordion__trigger {
+	display: flex;
+	width: 100%;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1.5rem;
+	padding: 2rem 0;
+	border: 0;
+	background: transparent;
+	color: #319d8e;
+	cursor: pointer;
+	font-family: inherit;
+	text-align: left;
+}
+
+.content-accordion__trigger--navy {
+	color: #073959;
+}
+
+.content-accordion__trigger:focus-visible {
+	outline: 0.1875rem solid #073959;
+	outline-offset: 0.25rem;
+}
+
+.content-accordion__label {
+	min-width: 0;
+	font-size: 2rem;
+	font-weight: 500;
+	line-height: normal;
+	overflow-wrap: anywhere;
+}
+
+.content-accordion__trigger[aria-expanded="true"] .global-accordion__icon-collapsed {
+	display: none;
+}
+
+.content-accordion__trigger[aria-expanded="true"] .global-accordion__icon-expanded {
+	display: block;
+}
+
+.content-accordion__panel[hidden] {
+	display: none;
+}
+
+[data-accordion].is-ready .content-accordion__panel {
+	display: grid;
+	grid-template-rows: 0fr;
+	transition: grid-template-rows 220ms ease;
+}
+
+[data-accordion].is-ready .content-accordion__item.is-expanded .content-accordion__panel {
+	grid-template-rows: 1fr;
+}
+
+.content-accordion__body {
+	display: grid;
+	min-height: 0;
+	gap: 4rem;
+	padding-bottom: 3rem;
+	overflow: hidden;
+}
+
+.content-accordion__body--stats {
+	gap: 3rem;
+}
+
+.content-accordion__body--stats .content-accordion__copy {
+	padding-bottom: 2.5rem;
+}
+
+[data-accordion].is-ready .content-accordion__item:not(.is-expanded) .content-accordion__body {
+	padding-block: 0;
+}
+
+.content-accordion__intro {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	align-items: start;
+	gap: 5rem;
+}
+
+.content-accordion__title {
+	margin: 0;
+	font-family: "Big Caslon", "Iowan Old Style", Baskerville, "Times New Roman", serif;
+	font-size: 3rem;
+	font-weight: 500;
+	letter-spacing: 0.02em;
+	line-height: 1;
+}
+
+.content-accordion__copy {
+	display: grid;
+	justify-items: start;
+	gap: 2rem;
+}
+
+.content-accordion__text {
+	margin: 0;
+	font-size: 1.125rem;
+	font-weight: 500;
+	line-height: 1.45;
+	text-wrap: pretty;
+}
+
+.content-accordion__icons,
+.content-accordion__stats {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 3rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.content-accordion__icon-item {
+	display: grid;
+	align-content: start;
+	gap: 1.5rem;
+}
+
+.content-accordion__icon {
+	display: block;
+	width: 5.8125rem;
+	height: 5.8125rem;
+	object-fit: contain;
+}
+
+.content-accordion__icon-title {
+	margin: 0;
+	font-size: 2rem;
+	font-weight: 500;
+	line-height: normal;
+}
+
+.content-accordion__icon-copy {
+	margin: 0;
+	font-size: 0.875rem;
+	font-weight: 500;
+	line-height: 1.45;
+}
+
+.content-accordion__stat {
+	display: grid;
+	gap: 0.5rem;
+	padding-left: 2rem;
+	border-left: 1.3px solid #8ab5c5;
+}
+
+.content-accordion__stat-number {
+	font-size: 6rem;
+	font-weight: 400;
+	line-height: normal;
+	overflow-wrap: anywhere;
+}
+
+.content-accordion__stat-label {
+	font-size: 0.875rem;
+	font-weight: 500;
+	line-height: 1.45;
+}
+
+/*
+ * Figma has a 1440px desktop frame and a 375px mobile frame. The 991.98px step
+ * in between (stacked intro, smaller type) is an implementation choice.
+ */
+@container ltt-faq (max-width: 991.98px) {
+	.content-accordion__intro {
+		grid-template-columns: 1fr;
+		gap: 1.5rem;
+	}
+}
+
+@media (max-width: 991.98px) {
+	.content-accordion {
+		padding: 5rem 2rem;
+	}
+
+	.content-accordion__intro {
+		grid-template-columns: 1fr;
+		gap: 1.5rem;
+	}
+
+	.content-accordion__title {
+		font-size: 2.5rem;
+	}
+
+	.content-accordion__icons,
+	.content-accordion__stats {
+		gap: 2rem;
+	}
+
+	.content-accordion__icon-title {
+		font-size: 1.5rem;
+	}
+
+	.content-accordion__stat-number {
+		font-size: 4.5rem;
+	}
+}
+
+/* Figma "Content Accordion Mobile" (node 2496:12159). */
+@media (max-width: 767.98px) {
+	.content-accordion {
+		padding: 4rem 1.25rem;
+	}
+
+	.content-accordion__trigger {
+		padding-block: 1.25rem;
+	}
+
+	.content-accordion__label {
+		font-size: 1.5rem;
+	}
+
+	.content-accordion__body {
+		gap: 2.25rem;
+		padding: 0.75rem 1.25rem 2rem;
+	}
+
+	.content-accordion__body--stats {
+		gap: 3rem;
+	}
+
+	.content-accordion__body--stats .content-accordion__copy {
+		padding-bottom: 0;
+	}
+
+	.content-accordion__intro {
+		gap: 1.25rem;
+	}
+
+	.content-accordion__title {
+		font-size: 2.25rem;
+	}
+
+	.content-accordion__copy {
+		gap: 1.5rem;
+	}
+
+	.content-accordion__text {
+		font-size: 1rem;
+		letter-spacing: -0.0025em;
+		line-height: 1.5;
+	}
+
+	.content-accordion__icons {
+		grid-template-columns: 1fr;
+		gap: 3rem;
+	}
+
+	.content-accordion__icon-item {
+		gap: 0.75rem;
+	}
+
+	.content-accordion__icon {
+		width: 5.8125rem;
+		height: 5.8125rem;
+	}
+
+	.content-accordion__icon-title {
+		font-size: 1.5rem;
+		line-height: 1.3;
+	}
+
+	.content-accordion__icon-copy {
+		font-size: 1rem;
+		line-height: 1.5;
+	}
+
+	.content-accordion__stats {
+		grid-template-columns: 1fr;
+		gap: 2rem;
+	}
+
+	.content-accordion__stat {
+		border-left: 1px solid #c7d1d8;
+	}
+
+	.content-accordion__stat-number {
+		font-size: 4rem;
+	}
+
+	.content-accordion__stat-label {
+		font-size: 1.125rem;
+	}
+}
+
 @media (prefers-reduced-motion: reduce) {
+	[data-accordion].is-ready .content-accordion__panel,
 	[data-accordion].is-ready .global-accordion__panel,
 	.global-accordion__answer,
 	.global-accordion__trigger {
@@ -463,5 +776,13 @@
 
 	.global-accordion__trigger[aria-expanded="true"] .global-accordion__icon::after {
 		content: "−";
+	}
+
+	.content-accordion__trigger[aria-expanded="true"] .global-accordion__icon::after {
+		content: "−";
+	}
+
+	.content-accordion__trigger:focus-visible {
+		outline-color: Highlight;
 	}
 }
