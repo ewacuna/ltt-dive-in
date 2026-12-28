@@ -351,7 +351,7 @@ function ltt_dive_in_prepare_content_accordion_items( $rows ) {
 		$label = isset( $row['label'] ) && is_string( $row['label'] ) ? trim( $row['label'] ) : '';
 		$title = isset( $row['title'] ) && is_string( $row['title'] ) ? trim( $row['title'] ) : '';
 
-		if ( ! $label || ! $title ) {
+		if ( ! $label ) {
 			continue;
 		}
 
@@ -389,12 +389,19 @@ function ltt_dive_in_prepare_content_accordion_items( $rows ) {
 			}
 		}
 
+		$text = isset( $row['text'] ) && is_string( $row['text'] ) ? trim( $row['text'] ) : '';
+		$cta  = isset( $row['cta'] ) && is_array( $row['cta'] ) && ! empty( $row['cta']['url'] ) && ! empty( $row['cta']['title'] ) ? $row['cta'] : array();
+
+		if ( ! $title && ! $text && ! $cta && ! $icons && ! $stats ) {
+			continue;
+		}
+
 		$sections[] = array(
 			'label' => $label,
 			'color' => isset( $row['label_color'] ) && 'navy' === $row['label_color'] ? 'navy' : 'teal',
 			'title' => $title,
-			'text'  => isset( $row['text'] ) && is_string( $row['text'] ) ? trim( $row['text'] ) : '',
-			'cta'   => isset( $row['cta'] ) && is_array( $row['cta'] ) ? $row['cta'] : array(),
+			'text'  => $text,
+			'cta'   => $cta,
 			'icons' => $icons,
 			'stats' => $stats,
 		);

@@ -54,8 +54,10 @@ $assets_uri = LTT_DIVE_IN_URI . '/assets/images/accordions';
 					<?php echo $is_open ? '' : 'hidden'; ?>
 				>
 					<div class="content-accordion__body<?php echo $section['stats'] && ! $section['icons'] ? ' content-accordion__body--stats' : ''; ?>">
-						<div class="content-accordion__intro">
-							<h3 class="content-accordion__title"><?php echo esc_html( $section['title'] ); ?></h3>
+						<div class="content-accordion__intro<?php echo $section['title'] ? '' : ' content-accordion__intro--no-title'; ?>">
+							<?php if ( $section['title'] ) : ?>
+								<h3 class="content-accordion__title"><?php echo esc_html( $section['title'] ); ?></h3>
+							<?php endif; ?>
 
 							<?php if ( $section['text'] || ( ! empty( $cta['url'] ) && ! empty( $cta['title'] ) ) ) : ?>
 								<div class="content-accordion__copy">

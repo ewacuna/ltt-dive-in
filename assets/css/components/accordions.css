@@ -520,6 +520,10 @@
 	gap: 5rem;
 }
 
+.content-accordion__intro--no-title .content-accordion__copy {
+	grid-column: 1;
+}
+
 .content-accordion__title {
 	margin: 0;
 	font-family: "Big Caslon", "Iowan Old Style", Baskerville, "Times New Roman", serif;

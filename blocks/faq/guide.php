@@ -141,12 +141,11 @@ return array(
 				),
 				array(
 					'label'       => __( 'Title', 'ltt-dive-in' ),
-					'required'    => true,
-					'description' => __( 'The large title inside the open section. Up to 90 characters.', 'ltt-dive-in' ),
+					'description' => __( 'Optional. A short, large title on the left inside the open section. Up to 90 characters. Leave it empty when the label already says it; the text and button then move to the left.', 'ltt-dive-in' ),
 				),
 				array(
 					'label'       => __( 'Text', 'ltt-dive-in' ),
-					'description' => __( 'One or two sentences next to the title. Up to 300 characters.', 'ltt-dive-in' ),
+					'description' => __( 'One or two sentences on the right, next to the title, like a subtitle. Up to 300 characters.', 'ltt-dive-in' ),
 				),
 				array(
 					'label'       => __( 'Button', 'ltt-dive-in' ),
@@ -158,7 +157,7 @@ return array(
 				),
 			),
 			'notes'       => array(
-				__( 'A section without both a label and a title is skipped. An icon without both a title and short copy is skipped.', 'ltt-dive-in' ),
+				__( 'A section without a label, or with nothing inside it, is skipped. An icon without both a title and short copy is skipped.', 'ltt-dive-in' ),
 			),
 		),
 	),
@@ -169,7 +168,7 @@ return array(
 		__( 'Put the most common questions first. Most people will not scroll through all of them.', 'ltt-dive-in' ),
 	),
 	'troubleshooting' => array(
-		__( 'The editor shows a box that says "Choose a variant and complete its required accordion fields".', 'ltt-dive-in' ) => __( 'The block is missing something it needs. Check that a variant is selected, the Heading has text, and there is at least one question (or at least two topics for the Toggle layout). The Content Accordion needs no heading, only at least one section with a label and a title.', 'ltt-dive-in' ),
+		__( 'The editor shows a box that says "Choose a variant and complete its required accordion fields".', 'ltt-dive-in' ) => __( 'The block is missing something it needs. Check that a variant is selected, the Heading has text, and there is at least one question (or at least two topics for the Toggle layout). The Content Accordion needs no heading, only at least one section with a label and something inside it.', 'ltt-dive-in' ),
 		__( 'The block shows in the editor but not on the live page.', 'ltt-dive-in' ) => __( 'Same cause as above. A block that is missing required content is hidden on the live site so visitors never see a half-empty section.', 'ltt-dive-in' ),
 		__( 'I switched the variant and my questions are gone.', 'ltt-dive-in' ) => __( 'The Toggle layout keeps its questions inside topics, while the other two layouts share one list, so the fields you see change with the variant. Pick the layout before you write the questions.', 'ltt-dive-in' ),
 	),

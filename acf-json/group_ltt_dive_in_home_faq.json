@@ -294,8 +294,8 @@
                     "label": "Title",
                     "name": "title",
                     "type": "text",
-                    "instructions": "The large title inside the open section.",
-                    "required": 1,
+                    "instructions": "Optional. A short, large title inside the open section. Leave it empty when the label already says it; the text then takes its place.",
+                    "required": 0,
                     "maxlength": 90,
                     "parent_repeater": "field_ltt_dive_in_home_faq_content_items"
                 },
@@ -460,5 +460,5 @@
     "active": true,
     "description": "Questions, answers, and layout options for the FAQ block.",
     "show_in_rest": 0,
-    "modified": 1798492991
+    "modified": 1798494384
 }
