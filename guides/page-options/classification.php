@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 return array(
-	'updated'         => '2026-11-23',
+	'updated'         => '2026-12-28',
 	'title'           => __( 'Classification', 'ltt-dive-in' ),
 	'group'           => 'pages',
 	'order'           => 40,
@@ -22,6 +22,7 @@ return array(
 	'shows'           => array(
 		__( 'The filter buttons of the Up Driver block.', 'ltt-dive-in' ),
 		__( 'The month selector of the Monthly Up Driver, which uses When.', 'ltt-dive-in' ),
+		__( 'The season and month cards of the End Page Cluster, which use When to find today\'s season or month page.', 'ltt-dive-in' ),
 	),
 	'fields'          => array(
 		array(

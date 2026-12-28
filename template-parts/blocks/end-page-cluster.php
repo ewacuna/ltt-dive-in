@@ -88,7 +88,14 @@ $body  = trim( (string) get_field( 'ltt_dive_in_end_page_cluster_body' ) );
 
 if ( 'page_driver' === $variant ) {
 	$cards = get_field( 'ltt_dive_in_end_page_cluster_cards' );
-	$cards = is_array( $cards ) ? array_slice( array_values( array_filter( $cards, static function ( $card ) {
+	$cards = is_array( $cards ) ? array_map( static function ( $card ) {
+		$source = is_array( $card ) ? ( $card['source'] ?? 'custom' ) : 'custom';
+		if ( in_array( $source, array( 'current_season', 'current_month' ), true ) ) {
+			return function_exists( 'ltt_dive_in_end_page_cluster_dynamic_card' ) ? ltt_dive_in_end_page_cluster_dynamic_card( $source ) : null;
+		}
+		return $card;
+	}, $cards ) : array();
+	$cards = $cards ? array_slice( array_values( array_filter( $cards, static function ( $card ) {
 		return is_array( $card ) && '' !== trim( (string) ( $card['title'] ?? '' ) );
 	} ) ), 0, 3 ) : array();
 	if ( ! $title || ! $cards ) {

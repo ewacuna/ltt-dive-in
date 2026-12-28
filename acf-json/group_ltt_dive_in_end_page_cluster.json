@@ -247,7 +247,40 @@
             ],
             "sub_fields": [
                 {
+                    "key": "field_ltt_dive_in_end_page_cluster_card_source",
+                    "label": "Card content",
+                    "name": "source",
+                    "type": "select",
+                    "instructions": "Custom card uses the fields below. Current season page and Current month page fill the card from the When to Visit page for today's season or month, and change on their own.",
+                    "required": 0,
+                    "choices": {
+                        "custom": "Custom card",
+                        "current_season": "Current season page",
+                        "current_month": "Current month page"
+                    },
+                    "default_value": "custom",
+                    "allow_null": 0,
+                    "multiple": 0,
+                    "ui": 0,
+                    "return_format": "value",
+                    "parent_repeater": "field_ltt_dive_in_end_page_cluster_cards"
+                },
+                {
                     "key": "field_ltt_dive_in_end_page_cluster_card_image",
+                    "conditional_logic": [
+                        [
+                            {
+                                "field": "field_ltt_dive_in_end_page_cluster_card_source",
+                                "operator": "!=",
+                                "value": "current_season"
+                            },
+                            {
+                                "field": "field_ltt_dive_in_end_page_cluster_card_source",
+                                "operator": "!=",
+                                "value": "current_month"
+                            }
+                        ]
+                    ],
                     "label": "Background image",
                     "name": "image",
                     "type": "image",
@@ -261,6 +294,20 @@
                 },
                 {
                     "key": "field_ltt_dive_in_end_page_cluster_card_title",
+                    "conditional_logic": [
+                        [
+                            {
+                                "field": "field_ltt_dive_in_end_page_cluster_card_source",
+                                "operator": "!=",
+                                "value": "current_season"
+                            },
+                            {
+                                "field": "field_ltt_dive_in_end_page_cluster_card_source",
+                                "operator": "!=",
+                                "value": "current_month"
+                            }
+                        ]
+                    ],
                     "label": "Title",
                     "name": "title",
                     "type": "text",
@@ -270,6 +317,20 @@
                 },
                 {
                     "key": "field_ltt_dive_in_end_page_cluster_card_copy",
+                    "conditional_logic": [
+                        [
+                            {
+                                "field": "field_ltt_dive_in_end_page_cluster_card_source",
+                                "operator": "!=",
+                                "value": "current_season"
+                            },
+                            {
+                                "field": "field_ltt_dive_in_end_page_cluster_card_source",
+                                "operator": "!=",
+                                "value": "current_month"
+                            }
+                        ]
+                    ],
                     "label": "Short copy",
                     "name": "copy",
                     "type": "textarea",
@@ -280,6 +341,20 @@
                 },
                 {
                     "key": "field_ltt_dive_in_end_page_cluster_card_cta",
+                    "conditional_logic": [
+                        [
+                            {
+                                "field": "field_ltt_dive_in_end_page_cluster_card_source",
+                                "operator": "!=",
+                                "value": "current_season"
+                            },
+                            {
+                                "field": "field_ltt_dive_in_end_page_cluster_card_source",
+                                "operator": "!=",
+                                "value": "current_month"
+                            }
+                        ]
+                    ],
                     "label": "Button",
                     "name": "cta",
                     "type": "link",
@@ -422,5 +497,5 @@
     "label_placement": "top",
     "instruction_placement": "label",
     "show_in_rest": 0,
-    "modified": 1795618298
+    "modified": 1798489156
 }

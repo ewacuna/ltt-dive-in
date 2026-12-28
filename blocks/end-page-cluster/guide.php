@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 return array(
-	'updated'         => '2026-11-25',
+	'updated'         => '2026-12-28',
 	'summary'         => __( 'The last section of a page. Its job is to give visitors somewhere to go next instead of leaving the site. It has three layouts: text callouts with buttons, three photo cards, or a sliding row of related stories, events, and places.', 'ltt-dive-in' ),
 	'where'           => __( 'Pages and blog posts. Place it at the very end of the content.', 'ltt-dive-in' ),
 	'steps'           => array(
@@ -66,7 +66,7 @@ return array(
 		),
 		'page_driver'   => array(
 			'name'        => __( 'Page Driver', 'ltt-dive-in' ),
-			'description' => __( 'A centered heading with three tall photo cards under it. Each card has a title, a short line, and its own button. You choose the photo and write the text for each card, so they can point anywhere.', 'ltt-dive-in' ),
+			'description' => __( 'A centered heading with three tall photo cards under it. Each card has a title, a short line, and its own button. You choose the photo and write the text for each card, so they can point anywhere. A card can also follow the calendar and show today\'s season or month page.', 'ltt-dive-in' ),
 			'best_for'    => __( 'Sending people to three related sections, like "Where to stay", "Where to eat", "Getting around".', 'ltt-dive-in' ),
 			'fields'      => array(
 				array(
@@ -91,9 +91,14 @@ return array(
 					'required'    => true,
 					'description' => __( 'Exactly three cards. Each one has a background image (required), a title of up to 50 characters, short copy of up to 150 characters, and an optional button.', 'ltt-dive-in' ),
 				),
+				array(
+					'label'       => __( 'Card content', 'ltt-dive-in' ),
+					'description' => __( 'Set for each card. <strong>Custom card</strong> uses the image, title, copy, and button you enter. <strong>Current season page</strong> and <strong>Current month page</strong> show the When to Visit page for today\'s season or month, with that page\'s title, featured image, card description, and an "Explore [page]" button. They change on their own: Winter is December to March, Spring is April and May, Summer is June to August, and Fall is September to November.', 'ltt-dive-in' ),
+				),
 			),
 			'notes'       => array(
 				__( 'The card photos are treated as decoration and darkened so the white text stays readable, so pick photos that still look good a bit darker.', 'ltt-dive-in' ),
+				__( 'Season and month cards find their page through its <strong>When</strong> category in the Classification box, such as Winter or December. To change what one of these cards says or shows, edit that page: its title, featured image, and card description.', 'ltt-dive-in' ),
 			),
 		),
 		'content_trail' => array(
@@ -137,6 +142,7 @@ return array(
 	'troubleshooting' => array(
 		__( 'The editor says "Add two or three callouts to preview the Copy/CTA Driver."', 'ltt-dive-in' ) => __( 'There are no callouts with a title yet. Add at least two callouts and give each one a title.', 'ltt-dive-in' ),
 		__( 'The editor says "Add a title and three cards to preview the Page Driver."', 'ltt-dive-in' ) => __( 'Fill in the section title and add three cards, each with its own title.', 'ltt-dive-in' ),
+		__( 'A season or month card is missing.', 'ltt-dive-in' ) => __( 'No published page has that season or month in its When category. Check that the page is published and classified, for example December on the December page.', 'ltt-dive-in' ),
 		__( 'The Content Trail shows fewer cards than I added.', 'ltt-dive-in' ) => __( 'Some items were skipped: an event that already ended, or a story or place that is unpublished or has no featured image.', 'ltt-dive-in' ),
 	),
 );
