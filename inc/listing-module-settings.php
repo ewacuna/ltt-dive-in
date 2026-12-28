@@ -39,6 +39,104 @@ function ltt_dive_in_listing_module_source_choices( $field ) {
 add_filter( 'acf/load_field/key=field_ltt_dive_in_listing_module_source', 'ltt_dive_in_listing_module_source_choices' );
 
 /**
+ * Get the public taxonomies attached to the content types the block can list.
+ *
+ * @return WP_Taxonomy[] Taxonomy objects, keyed by name.
+ */
+function ltt_dive_in_listing_module_preset_taxonomies() {
+	$taxonomies = array();
+
+	foreach ( array_keys( ltt_dive_in_listing_module_post_types() ) as $post_type ) {
+		foreach ( get_object_taxonomies( $post_type, 'objects' ) as $taxonomy ) {
+			if ( $taxonomy->public && $taxonomy->show_ui && 'post_format' !== $taxonomy->name ) {
+				$taxonomies[ $taxonomy->name ] = $taxonomy;
+			}
+		}
+	}
+
+	return $taxonomies;
+}
+
+/**
+ * Offer every category of those taxonomies, grouped by taxonomy.
+ *
+ * @param array $field ACF field definition.
+ * @return array
+ */
+function ltt_dive_in_listing_module_preset_choices( $field ) {
+	$field['choices'] = array();
+
+	foreach ( ltt_dive_in_listing_module_preset_taxonomies() as $taxonomy ) {
+		$terms = get_terms(
+			array(
+				'taxonomy'   => $taxonomy->name,
+				'hide_empty' => false,
+				'orderby'    => 'name',
+			)
+		);
+		if ( is_wp_error( $terms ) || ! $terms ) {
+			continue;
+		}
+
+		$group = array();
+		foreach ( $terms as $term ) {
+			$group[ $taxonomy->name . ':' . $term->term_id ] = $term->name;
+		}
+		$field['choices'][ $taxonomy->labels->name ] = $group;
+	}
+
+	return $field;
+}
+add_filter( 'acf/load_field/key=field_ltt_dive_in_listing_module_preset_terms', 'ltt_dive_in_listing_module_preset_choices' );
+
+/**
+ * Turn the saved "Show only" choices into a tax query for the content type.
+ *
+ * @param mixed  $values    Saved field value.
+ * @param string $post_type Content type the block lists.
+ * @return array {
+ *     @type array $tax_query WP_Query tax_query, empty when nothing applies.
+ *     @type int   $skipped   Number of saved choices that could not be used.
+ * }
+ */
+function ltt_dive_in_listing_module_preset_tax_query( $values, $post_type ) {
+	$by_taxonomy = array();
+	$skipped     = 0;
+
+	foreach ( array_filter( (array) $values, 'is_string' ) as $value ) {
+		$parts    = explode( ':', $value, 2 );
+		$taxonomy = sanitize_key( $parts[0] );
+		$term_id  = isset( $parts[1] ) ? absint( $parts[1] ) : 0;
+		$term     = $term_id && taxonomy_exists( $taxonomy ) ? get_term( $term_id, $taxonomy ) : null;
+
+		if ( ! $term || is_wp_error( $term ) || ! is_object_in_taxonomy( $post_type, $taxonomy ) ) {
+			$skipped++;
+			continue;
+		}
+
+		$by_taxonomy[ $taxonomy ][] = $term_id;
+	}
+
+	$tax_query = array();
+	foreach ( $by_taxonomy as $taxonomy => $term_ids ) {
+		$tax_query[] = array(
+			'taxonomy'         => $taxonomy,
+			'field'            => 'term_id',
+			'terms'            => array_values( array_unique( $term_ids ) ),
+			'include_children' => true,
+		);
+	}
+	if ( count( $tax_query ) > 1 ) {
+		$tax_query = array_merge( array( 'relation' => 'AND' ), $tax_query );
+	}
+
+	return array(
+		'tax_query' => $tax_query,
+		'skipped'   => $skipped,
+	);
+}
+
+/**
  * Register card-specific links on the same post types offered by the block.
  *
  * The location rules are composed after post types have registered, so this

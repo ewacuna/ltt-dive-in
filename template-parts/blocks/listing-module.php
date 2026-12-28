@@ -31,6 +31,13 @@ if ( ! $heading || ! $post_type || ! $post_type->public || in_array( $source, ar
 	return;
 }
 
+$preset_values = array_filter( (array) get_field( 'ltt_dive_in_listing_module_preset_terms' ), 'is_string' );
+$preset        = ltt_dive_in_listing_module_preset_tax_query( $preset_values, $source );
+
+if ( $preset_values && ! $preset['tax_query'] && ! $is_preview ) {
+	return;
+}
+
 $facet_one   = get_field( 'ltt_dive_in_listing_module_facet_one' );
 $facet_two   = get_field( 'ltt_dive_in_listing_module_facet_two' );
 $facet_three = get_field( 'ltt_dive_in_listing_module_facet_three' );
@@ -87,6 +94,10 @@ $query_args = array(
 	'facetwp'             => $use_facets,
 );
 
+if ( $preset['tax_query'] ) {
+	$query_args['tax_query'] = $preset['tax_query'];
+}
+
 if ( $use_facets ) {
 	$query_args['ltt_dive_in_listing_module_query']               = 1;
 	$query_args['ltt_dive_in_listing_module_initial_count']       = $count;
@@ -114,6 +125,7 @@ $frame_positions = array_flip(
 			'fields'              => 'ids',
 			'no_found_rows'       => true,
 			'facetwp'             => false,
+			'tax_query'           => $preset['tax_query'],
 		)
 	)
 );
@@ -221,6 +233,11 @@ $reset_facets = array_unique( array_filter( $reset_facets ) );
 		<?php if ( $is_preview ) : ?>
 			<?php
 			$editor_warnings = array();
+			if ( $preset['skipped'] && ! $preset['tax_query'] ) {
+				$editor_warnings[] = __( 'None of the “Show only” categories belong to the selected content type, so this block is hidden on the live page. Choose categories that this content type uses, or clear the field.', 'ltt-dive-in' );
+			} elseif ( $preset['skipped'] ) {
+				$editor_warnings[] = __( 'Some “Show only” categories do not belong to the selected content type or no longer exist, so they are ignored. Remove them from the field.', 'ltt-dive-in' );
+			}
 			if ( ! function_exists( 'FWP' ) ) {
 				$editor_warnings[] = __( 'FacetWP is not active, so front-end filters, search, and Load More will not be available.', 'ltt-dive-in' );
 			} else {
