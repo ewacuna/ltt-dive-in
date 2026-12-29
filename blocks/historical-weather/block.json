@@ -1,0 +1,15 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "ltt-dive-in/historical-weather",
+  "title": "Historical Weather",
+  "category": "ltt-blocks",
+  "icon": "cloud",
+  "description": "A table of average weather for a season or month at each weather location, from the Current Conditions archive.",
+  "keywords": [ "weather", "historical", "season", "month", "climate" ],
+  "textdomain": "ltt-dive-in",
+  "style": "ltt-dive-in-historical-weather",
+  "acf": { "mode": "preview", "renderTemplate": "template-parts/blocks/historical-weather.php" },
+  "attributes": { "align": { "type": "string", "default": "full" } },
+  "supports": { "align": [ "full" ], "anchor": true, "customClassName": false, "html": false, "multiple": true }
+}

@@ -1,0 +1,59 @@
+{
+    "key": "group_ltt_dive_in_historical_weather",
+    "title": "LTT Dive In — Historical Weather",
+    "fields": [
+        {
+            "key": "field_ltt_dive_in_historical_weather_period",
+            "label": "Period",
+            "name": "ltt_dive_in_historical_weather_period",
+            "type": "select",
+            "instructions": "The season or month to show. Seasons follow the site's definition: Winter is December to March, Spring April and May, Summer June to August, Fall September to November.",
+            "required": 1,
+            "choices": {},
+            "default_value": "",
+            "allow_null": 1,
+            "multiple": 0,
+            "ui": 1,
+            "return_format": "value",
+            "placeholder": "Select a season or month"
+        },
+        {
+            "key": "field_ltt_dive_in_historical_weather_heading",
+            "label": "Heading",
+            "name": "ltt_dive_in_historical_weather_heading",
+            "type": "text",
+            "instructions": "Optional. Leave empty for \"Historical [Period] Weather in North Lake Tahoe\".",
+            "required": 0,
+            "maxlength": 90
+        },
+        {
+            "key": "field_ltt_dive_in_historical_weather_intro",
+            "label": "Introduction",
+            "name": "ltt_dive_in_historical_weather_intro",
+            "type": "textarea",
+            "instructions": "Optional. Leave empty for \"Check out historical weather data from the past [number] years across places in North Lake Tahoe.\"",
+            "required": 0,
+            "maxlength": 240,
+            "rows": 3,
+            "new_lines": ""
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "ltt-dive-in/historical-weather"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "description": "Season or month for the Historical Weather block.",
+    "show_in_rest": 0,
+    "modified": 1798558078
+}

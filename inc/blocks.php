@@ -550,6 +550,20 @@ function ltt_dive_in_register_blocks() {
 	if ( file_exists( $end_page_cluster_path . '/block.json' ) ) {
 		register_block_type( $end_page_cluster_path );
 	}
+
+	$historical_weather_style_path = LTT_DIVE_IN_DIR . '/assets/css/components/historical-weather.css';
+	$historical_weather_path       = LTT_DIVE_IN_DIR . '/blocks/historical-weather';
+
+	wp_register_style(
+		'ltt-dive-in-historical-weather',
+		LTT_DIVE_IN_URI . '/assets/css/components/historical-weather.css',
+		is_admin() ? array() : array( 'ltt-dive-in-style' ),
+		file_exists( $historical_weather_style_path ) ? (string) filemtime( $historical_weather_style_path ) : LTT_DIVE_IN_VERSION
+	);
+
+	if ( file_exists( $historical_weather_path . '/block.json' ) ) {
+		register_block_type( $historical_weather_path );
+	}
 }
 add_action( 'init', 'ltt_dive_in_register_blocks' );
 

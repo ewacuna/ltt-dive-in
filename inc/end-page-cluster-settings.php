@@ -34,13 +34,11 @@ function ltt_dive_in_update_end_page_cluster_trail_event( $value ) {
 add_filter( 'acf/update_value/key=field_ltt_dive_in_end_page_cluster_trail_event', 'ltt_dive_in_update_end_page_cluster_trail_event' );
 
 /**
- * Get the season for a month.
+ * Get the months of each season, as the site defines them.
  *
- * @param int $month Month number, 1 to 12. Defaults to the current month in the site timezone.
- * @return string Season slug: winter, spring, summer, or fall.
+ * @return array<string, int[]> Month numbers keyed by winter, spring, summer, and fall.
  */
-function ltt_dive_in_get_season( $month = 0 ) {
-	$month   = $month ? absint( $month ) : (int) wp_date( 'n' );
+function ltt_dive_in_get_season_months() {
 	$seasons = apply_filters(
 		'ltt_dive_in_season_months',
 		array(
@@ -51,7 +49,24 @@ function ltt_dive_in_get_season( $month = 0 ) {
 		)
 	);
 
-	foreach ( $seasons as $season => $months ) {
+	return array_map(
+		static function ( $months ) {
+			return array_map( 'absint', (array) $months );
+		},
+		(array) $seasons
+	);
+}
+
+/**
+ * Get the season for a month.
+ *
+ * @param int $month Month number, 1 to 12. Defaults to the current month in the site timezone.
+ * @return string Season slug: winter, spring, summer, or fall.
+ */
+function ltt_dive_in_get_season( $month = 0 ) {
+	$month = $month ? absint( $month ) : (int) wp_date( 'n' );
+
+	foreach ( ltt_dive_in_get_season_months() as $season => $months ) {
 		if ( in_array( $month, array_map( 'absint', (array) $months ), true ) ) {
 			return $season;
 		}
