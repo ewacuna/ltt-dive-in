@@ -1,0 +1,53 @@
+{
+    "key": "group_ltt_dive_in_visit_planner",
+    "title": "LTT Dive In — When Are You Visiting",
+    "fields": [
+        {
+            "key": "field_ltt_dive_in_visit_planner_tag",
+            "label": "Category tag",
+            "name": "ltt_dive_in_visit_planner_tag",
+            "type": "text",
+            "instructions": "Optional short label above the heading.",
+            "required": 0,
+            "maxlength": 40
+        },
+        {
+            "key": "field_ltt_dive_in_visit_planner_heading",
+            "label": "Heading",
+            "name": "ltt_dive_in_visit_planner_heading",
+            "type": "text",
+            "instructions": "For example, When do you want to visit Lake Tahoe?",
+            "required": 1,
+            "maxlength": 90
+        },
+        {
+            "key": "field_ltt_dive_in_visit_planner_intro",
+            "label": "Introduction",
+            "name": "ltt_dive_in_visit_planner_intro",
+            "type": "textarea",
+            "instructions": "Optional. One or two sentences inviting visitors to pick their dates.",
+            "required": 0,
+            "maxlength": 300,
+            "rows": 3,
+            "new_lines": ""
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "ltt-dive-in/visit-planner"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "description": "Heading and copy for the When Are You Visiting block.",
+    "show_in_rest": 0,
+    "modified": 1798579699
+}

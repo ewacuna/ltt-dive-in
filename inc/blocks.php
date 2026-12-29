@@ -564,6 +564,22 @@ function ltt_dive_in_register_blocks() {
 	if ( file_exists( $historical_weather_path . '/block.json' ) ) {
 		register_block_type( $historical_weather_path );
 	}
+
+	$visit_planner_style_path  = LTT_DIVE_IN_DIR . '/assets/css/components/visit-planner.css';
+	$visit_planner_script_path = LTT_DIVE_IN_DIR . '/assets/js/components/visit-planner.js';
+	$visit_planner_path        = LTT_DIVE_IN_DIR . '/blocks/visit-planner';
+
+	wp_register_style(
+		'ltt-dive-in-visit-planner',
+		LTT_DIVE_IN_URI . '/assets/css/components/visit-planner.css',
+		array( 'ltt-dive-in-buttons', 'ltt-dive-in-tags', 'ltt-dive-in-event-card' ),
+		file_exists( $visit_planner_style_path ) ? (string) filemtime( $visit_planner_style_path ) : LTT_DIVE_IN_VERSION
+	);
+	wp_register_script( 'ltt-dive-in-visit-planner', LTT_DIVE_IN_URI . '/assets/js/components/visit-planner.js', array(), file_exists( $visit_planner_script_path ) ? (string) filemtime( $visit_planner_script_path ) : LTT_DIVE_IN_VERSION, array( 'strategy' => 'defer', 'in_footer' => true ) );
+
+	if ( file_exists( $visit_planner_path . '/block.json' ) ) {
+		register_block_type( $visit_planner_path );
+	}
 }
 add_action( 'init', 'ltt_dive_in_register_blocks' );
 

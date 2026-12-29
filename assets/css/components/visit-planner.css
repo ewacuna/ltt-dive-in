@@ -1,0 +1,335 @@
+/*
+ * When Are You Visiting block. The closed state follows Figma
+ * "When are you Visiting Collapsed Desktop" (dev-access file, node 2496:12938);
+ * Figma has no open state, so the date panel and results are composed from
+ * approved site styles.
+ */
+.ltt-visit-planner {
+	padding: 3.125rem 4rem;
+	background: #ffffff;
+	color: #073959;
+}
+
+.ltt-visit-planner__container {
+	max-width: 80rem;
+	margin-inline: auto;
+}
+
+.ltt-visit-planner__header {
+	display: flex;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 3.125rem;
+}
+
+.ltt-visit-planner__intro {
+	display: grid;
+	flex: 1 1 auto;
+	gap: 1rem;
+}
+
+.ltt-visit-planner__tag {
+	justify-self: start;
+	margin: 0;
+}
+
+.ltt-visit-planner__title {
+	margin: 0;
+	font-family: "Big Caslon", "Iowan Old Style", Baskerville, "Times New Roman", serif;
+	font-size: 3rem;
+	font-weight: 500;
+	letter-spacing: 0.02em;
+	line-height: 1;
+}
+
+.ltt-visit-planner__text {
+	max-width: 48rem;
+	margin: 0.5rem 0 0;
+	font-size: 1.125rem;
+	font-weight: 500;
+	line-height: 1.45;
+	text-wrap: pretty;
+}
+
+.ltt-visit-planner__form {
+	position: relative;
+	flex: 0 0 17.25rem;
+}
+
+.ltt-visit-planner__toggle {
+	display: flex;
+	width: 100%;
+	min-height: 2.75rem;
+	align-items: center;
+	gap: 0.625rem;
+	padding: 0 0 0 0.5rem;
+	overflow: hidden;
+	border: 1.3px solid #073959;
+	border-radius: 0.5rem;
+	background: #ffffff;
+	color: #073959;
+	cursor: pointer;
+	font-family: inherit;
+	font-size: 1rem;
+	font-weight: 500;
+	line-height: 1.45;
+	text-align: left;
+}
+
+.ltt-visit-planner__toggle[hidden] {
+	display: none;
+}
+
+.ltt-visit-planner__toggle-icon {
+	display: block;
+	width: 1.9375rem;
+	height: auto;
+}
+
+.ltt-visit-planner__toggle-label {
+	flex: 1 1 auto;
+}
+
+.ltt-visit-planner__toggle-arrow {
+	align-self: stretch;
+	width: 2.4375rem;
+	background: #073959 url("../../images/icons/select-toggle.svg") center / 0.9375rem 0.75rem no-repeat;
+	transition: background-color 200ms ease-out;
+}
+
+.ltt-visit-planner__toggle[aria-expanded="true"] .ltt-visit-planner__toggle-arrow {
+	transform: scaleY(-1);
+}
+
+.ltt-visit-planner__toggle:is(:hover, :focus-visible) .ltt-visit-planner__toggle-arrow {
+	background-color: #06304d;
+}
+
+.ltt-visit-planner__toggle:focus-visible {
+	outline: 0.1875rem solid #073959;
+	outline-offset: 0.1875rem;
+}
+
+.ltt-visit-planner__dates {
+	display: grid;
+	gap: 0.75rem;
+	margin-top: 0.75rem;
+}
+
+.ltt-visit-planner__toggle:not([hidden]) + .ltt-visit-planner__dates {
+	position: absolute;
+	z-index: 5;
+	top: 100%;
+	right: 0;
+	width: 100%;
+	padding: 1rem;
+	border: 1.3px solid #c7d1d8;
+	border-radius: 0.5rem;
+	background: #ffffff;
+	box-shadow: 0 0.5rem 1.5rem rgba(4, 39, 66, 0.15);
+}
+
+.ltt-visit-planner__dates[hidden] {
+	display: none;
+}
+
+.ltt-visit-planner__date {
+	display: grid;
+	gap: 0.25rem;
+	font-size: 0.875rem;
+	font-weight: 500;
+	line-height: 1.45;
+}
+
+.ltt-visit-planner__date input {
+	min-height: 2.75rem;
+	padding: 0.5rem 0.75rem;
+	border: 1.3px solid #85a2b2;
+	border-radius: 0.5rem;
+	color: #073959;
+	font: inherit;
+	font-size: 1rem;
+}
+
+.ltt-visit-planner__date input:focus-visible {
+	outline: 0.1875rem solid #073959;
+	outline-offset: 0.125rem;
+}
+
+.ltt-visit-planner__actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.5rem 1rem;
+}
+
+.ltt-visit-planner__clear[hidden] {
+	display: none;
+}
+
+.ltt-visit-planner__results {
+	margin-top: 3rem;
+	padding-top: 3rem;
+	border-top: 1px solid #85a2b2;
+}
+
+.ltt-visit-planner__results[hidden] {
+	display: none;
+}
+
+.ltt-visit-planner[aria-busy="true"] .ltt-visit-planner__results {
+	opacity: 0.5;
+}
+
+.ltt-visit-planner__results-inner {
+	display: grid;
+	gap: 3rem;
+}
+
+.ltt-visit-planner__results-head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 1rem;
+}
+
+.ltt-visit-planner__results-title {
+	margin: 0;
+	font-size: 1.5rem;
+	font-weight: 500;
+	line-height: 1.2;
+}
+
+.ltt-visit-planner__clear {
+	display: inline-flex;
+	min-height: 2.75rem;
+	align-items: center;
+	color: #073959;
+	font-size: 1rem;
+	font-weight: 500;
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+}
+
+.ltt-visit-planner__clear:hover {
+	text-decoration-thickness: 0.125em;
+}
+
+.ltt-visit-planner__clear:focus-visible {
+	outline: 0.1875rem solid #073959;
+	outline-offset: 0.125rem;
+}
+
+.ltt-visit-planner__group {
+	display: grid;
+	justify-items: start;
+	gap: 1.5rem;
+}
+
+.ltt-visit-planner__group-title {
+	margin: 0;
+	font-family: "Big Caslon", "Iowan Old Style", Baskerville, "Times New Roman", serif;
+	font-size: 2rem;
+	font-weight: 500;
+	letter-spacing: 0.02em;
+	line-height: 1.1;
+}
+
+.ltt-visit-planner__events {
+	display: grid;
+	width: 100%;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	grid-auto-rows: 1fr;
+	gap: 1.5rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.ltt-visit-planner__empty {
+	margin: 0;
+	font-size: 1.125rem;
+	font-weight: 500;
+	line-height: 1.45;
+}
+
+.ltt-visit-planner__event {
+	display: flex;
+}
+
+.ltt-visit-planner__event > .ltt-event-card {
+	flex: 1 1 auto;
+	width: 100%;
+}
+
+@media (max-width: 1199.98px) {
+	.ltt-visit-planner__events {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 991.98px) {
+	.ltt-visit-planner {
+		padding-inline: 2rem;
+	}
+
+	.ltt-visit-planner__header {
+		flex-direction: column;
+		align-items: stretch;
+		gap: 1.5rem;
+	}
+
+	.ltt-visit-planner__form {
+		flex-basis: auto;
+		max-width: 21rem;
+	}
+
+	.ltt-visit-planner__title {
+		font-size: 2.5rem;
+	}
+}
+
+@media (max-width: 767.98px) {
+	.ltt-visit-planner {
+		padding: 3.125rem 1.25rem;
+	}
+
+	.ltt-visit-planner__title {
+		font-size: 2.25rem;
+	}
+
+	.ltt-visit-planner__text {
+		font-size: 1rem;
+	}
+
+	.ltt-visit-planner__form {
+		max-width: none;
+	}
+
+	.ltt-visit-planner__events {
+		grid-template-columns: 1fr;
+	}
+
+	.ltt-visit-planner__group-title {
+		font-size: 1.75rem;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.ltt-visit-planner__toggle-arrow {
+		transition: none;
+	}
+}
+
+@media (forced-colors: active) {
+	.ltt-visit-planner__toggle-arrow {
+		background: ButtonText;
+		forced-color-adjust: none;
+	}
+
+	.ltt-visit-planner__toggle:not([hidden]) + .ltt-visit-planner__dates {
+		border-color: CanvasText;
+	}
+}
