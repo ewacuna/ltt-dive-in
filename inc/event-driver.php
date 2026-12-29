@@ -59,6 +59,9 @@ function ltt_dive_in_get_event_driver_config( $get ) {
 	};
 	$month    = $scalar( 'ltt_dive_in_event_driver_month' );
 	$year     = $scalar( 'ltt_dive_in_event_driver_year' );
+	if ( 'next' === $year && preg_match( '/^(?:[1-9]|1[0-2])$/', $month ) ) {
+		$year = (string) ( (int) wp_date( 'Y' ) + ( (int) $month < (int) wp_date( 'n' ) ? 1 : 0 ) );
+	}
 
 	return array(
 		'variant'          => in_array( $variant, array( 'hero', 'listed', 'carousel' ), true ) ? $variant : '',

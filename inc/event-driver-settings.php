@@ -181,8 +181,9 @@ function ltt_dive_in_register_event_driver_settings() {
 					'label'             => __( 'Year', 'ltt-dive-in' ),
 					'name'              => 'ltt_dive_in_event_driver_year',
 					'type'              => 'select',
-					'choices'           => array_combine( range( $year - 1, $year + 1 ), range( $year - 1, $year + 1 ) ),
-					'default_value'     => $year,
+					'instructions'      => __( 'Next upcoming always shows the coming occurrence of the month, so the block never goes out of date.', 'ltt-dive-in' ),
+					'choices'           => array( 'next' => __( 'Next upcoming', 'ltt-dive-in' ) ) + array_combine( range( $year - 1, $year + 1 ), range( $year - 1, $year + 1 ) ),
+					'default_value'     => 'next',
 					'placeholder'       => __( 'Choose a year', 'ltt-dive-in' ),
 					'allow_null'        => 1,
 					'required'          => 0,
@@ -746,7 +747,7 @@ function ltt_dive_in_validate_event_driver_month_field( $valid, $value, $field )
 		return $valid;
 	}
 	$is_year = 'field_ltt_dive_in_event_driver_year' === $field['key'];
-	$pattern = $is_year ? '/^[1-9][0-9]{3}$/' : '/^(?:[1-9]|1[0-2])$/';
+	$pattern = $is_year ? '/^(?:next|[1-9][0-9]{3})$/' : '/^(?:[1-9]|1[0-2])$/';
 
 	if ( ! is_scalar( $value ) || ! preg_match( $pattern, (string) $value ) ) {
 		return $is_year ? __( 'Choose a year.', 'ltt-dive-in' ) : __( 'Choose a month.', 'ltt-dive-in' );

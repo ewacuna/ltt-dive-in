@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 return array(
-	'updated'         => '2026-12-15',
+	'updated'         => '2026-12-29',
 	'summary'         => __( 'Shows upcoming events from the Seeker event calendar. You never type event details here: names, dates, photos, venues, and ticket links all come from Seeker and update on their own. This block only decides which events to show and how. It has three layouts: a big rotating feature, a filterable list, and a carousel.', 'ltt-dive-in' ),
 	'where'           => __( 'Pages and blog posts.', 'ltt-dive-in' ),
 	'steps'           => array(
@@ -63,7 +63,7 @@ return array(
 			'fields'      => array(
 				array(
 					'label'       => __( 'Limit to a month', 'ltt-dive-in' ),
-					'description' => __( 'Turn this on to show only events that start in one month, like a "December events" page. Then pick the <strong>Month</strong> and <strong>Year</strong>. Leave it off to show everything upcoming.', 'ltt-dive-in' ),
+					'description' => __( 'Turn this on to show only events that start in one month, like a "December events" page. Then pick the <strong>Month</strong> and <strong>Year</strong>. Choose <strong>Next upcoming</strong> as the year to always show the coming one, for example next December once this December is over, so a month page never goes out of date. Leave it off to show everything upcoming.', 'ltt-dive-in' ),
 				),
 				array(
 					'label'       => __( 'Category tag', 'ltt-dive-in' ),
